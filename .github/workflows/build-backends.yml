@@ -1,0 +1,62 @@
+name: Build and attest native backends
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/clock/rust/**'
+      - 'plugins/weather/rust/**'
+      - '.github/workflows/build-backends.yml'
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build supernotch-clock
+        working-directory: plugins/clock/rust
+        run: cargo build --release --locked
+
+      - name: Build supernotch-weather
+        working-directory: plugins/weather/rust
+        run: cargo build --release --locked
+
+      - name: Stage binaries and print checksums
+        run: |
+          mkdir -p "dist/${{ matrix.arch }}"
+          cp plugins/clock/rust/target/release/supernotch-clock "dist/${{ matrix.arch }}/supernotch-clock"
+          cp plugins/weather/rust/target/release/supernotch-weather "dist/${{ matrix.arch }}/supernotch-weather"
+          chmod 0755 "dist/${{ matrix.arch }}/supernotch-clock" "dist/${{ matrix.arch }}/supernotch-weather"
+          sha256sum "dist/${{ matrix.arch }}/supernotch-clock" "dist/${{ matrix.arch }}/supernotch-weather"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/${{ matrix.arch }}/supernotch-clock
+            dist/${{ matrix.arch }}/supernotch-weather
+
+      - name: Upload attested binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: supernotch-backends-${{ matrix.arch }}
+          path: |
+            dist/${{ matrix.arch }}/supernotch-clock
+            dist/${{ matrix.arch }}/supernotch-weather
+          retention-days: 90
