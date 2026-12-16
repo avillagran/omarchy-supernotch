@@ -43,7 +43,7 @@ test("map markers use city coordinates and the SVG's painted bounds with a negat
   assert.match(qml, /worldMapImage\.paintedWidth\) \/ 2 \+ point\.x/);
   assert.match(qml, /worldMapImage\.paintedHeight\) \/ 2 \+ point\.y/);
   assert.doesNotMatch(qml, /clockCoordinates\(/);
-  assert.ok((qml.match(/color: modelData\.primary \? Color\.accent : Color\.urgent/g) || []).length >= 3);
+  assert.ok((qml.match(/color: modelData\.primary \? (?:Commons\.)?Color\.accent : (?:Commons\.)?Color\.urgent/g) || []).length >= 3);
 });
 
 test("city row, map marker and time legend select the primary city without stealing remove clicks", () => {
@@ -53,7 +53,7 @@ test("city row, map marker and time legend select the primary city without steal
   assert.ok((qml.match(/onClicked: m\.selectClock\(modelData\.tz\)/g) || []).length >= 3);
   assert.match(qml, /visible: !modelData\.local && clockHover\.containsMouse/);
   assert.match(qml, /onClicked: m\.removeClock\(modelData\.tz\)/);
-  assert.ok((qml.match(/modelData\.primary \? Color\.accent : Color\.urgent/g) || []).length >= 3);
+  assert.ok((qml.match(/modelData\.primary \? (?:Commons\.)?Color\.accent : (?:Commons\.)?Color\.urgent/g) || []).length >= 3);
 });
 
 test("selecting a world clock persists its primary status without changing the system timezone", (t) => {
