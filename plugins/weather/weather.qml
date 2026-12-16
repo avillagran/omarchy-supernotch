@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -465,7 +466,7 @@ Item {
         Text {
           anchors.verticalCenter: parent.verticalCenter
           text: m.currentCity && m.currentCity.weather ? m.currentCity.weather.icon : ""
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: Style.fontFamily
           font.pixelSize: 58
         }
@@ -474,14 +475,14 @@ Item {
           spacing: Style.space(2)
           Text {
             text: m.currentCity && m.currentCity.weather ? m.currentCity.weather.temp : "—"
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.fontFamily
             font.pixelSize: 50
             font.bold: true
           }
           Text {
             text: m.currentCity && m.currentCity.weather ? "°C" : ""
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.fontFamily
             font.pixelSize: Style.font.title
           }
@@ -499,14 +500,14 @@ Item {
           width: parent.width
           height: Style.space(32)
           radius: Style.cornerRadius
-          color: cityNameMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
+          color: cityNameMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
           Text {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             anchors.leftMargin: Style.space(8)
             width: parent.width - Style.space(16)
             text: m.currentCity ? ((m.currentCity.displayName || m.currentCity.name) + "  󰏌") : m.tr("Add a city", "Agregar ciudad")
-            color: Color.foreground
+            color: Commons.Color.foreground
             elide: Text.ElideRight
             font.family: Style.fontFamily
             font.pixelSize: Style.font.body
@@ -526,9 +527,9 @@ Item {
           width: parent.width
           height: Style.space(32)
           placeholderText: m.searchPurpose === "edit" ? m.tr("Edit city", "Editar ciudad") : m.tr("Add city", "Agregar ciudad")
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: Style.fontFamily
-          background: Rectangle { radius: Style.cornerRadius; color: Color.menu.selectedBackground; border.color: Color.accent }
+          background: Rectangle { radius: Style.cornerRadius; color: Commons.Color.menu.selectedBackground; border.color: Commons.Color.accent }
           onTextChanged: {
             searchDebounce.stop()
             if (searchField.text.trim().length < 2) {
@@ -554,9 +555,9 @@ Item {
         Row {
           visible: m.mode === "cards" && m.currentCity && m.currentCity.weather
           spacing: Style.space(24)
-          Text { text: m.currentCity && m.currentCity.weather ? m.tr("FEELS", "SENSACIÓN") + "  " + m.currentCity.weather.feels + "°" : ""; color: Qt.darker(Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-          Text { text: m.currentCity && m.currentCity.weather ? m.tr("WIND", "VIENTO") + "  " + m.currentCity.weather.wind + " km/h" : ""; color: Qt.darker(Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-          Text { text: m.currentCity && m.currentCity.weather ? m.tr("HUMID", "HUMEDAD") + "  " + m.currentCity.weather.humidity + "%" : ""; color: Qt.darker(Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { text: m.currentCity && m.currentCity.weather ? m.tr("FEELS", "SENSACIÓN") + "  " + m.currentCity.weather.feels + "°" : ""; color: Qt.darker(Commons.Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { text: m.currentCity && m.currentCity.weather ? m.tr("WIND", "VIENTO") + "  " + m.currentCity.weather.wind + " km/h" : ""; color: Qt.darker(Commons.Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { text: m.currentCity && m.currentCity.weather ? m.tr("HUMID", "HUMEDAD") + "  " + m.currentCity.weather.humidity + "%" : ""; color: Qt.darker(Commons.Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
         }
       }
     }
@@ -576,15 +577,15 @@ Item {
         width: suggestionList.width
         height: Style.space(32)
         radius: Style.cornerRadius
-        color: index === m.suggestionIndex ? Color.menu.selectedBackground : "transparent"
+        color: index === m.suggestionIndex ? Commons.Color.menu.selectedBackground : "transparent"
         Row {
           anchors.fill: parent
           anchors.leftMargin: Style.space(10)
           anchors.rightMargin: Style.space(10)
           spacing: Style.space(8)
-          Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.38; text: modelData.name; color: Color.foreground; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
-          Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.29; text: modelData.region; color: Qt.darker(Color.foreground, 1.35); elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-          Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.25; text: modelData.country; color: Qt.darker(Color.foreground, 1.35); elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.38; text: modelData.name; color: Commons.Color.foreground; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+          Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.29; text: modelData.region; color: Qt.darker(Commons.Color.foreground, 1.35); elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.25; text: modelData.country; color: Qt.darker(Commons.Color.foreground, 1.35); elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
         }
         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.addSuggestion(modelData, false) }
       }
@@ -607,7 +608,7 @@ Item {
         height: cityCards.height
         radius: Style.cornerRadius
         color: cityCardMouse.containsMouse || index === m.selectedCityIndex
-          ? Color.menu.selectedBackground : "transparent"
+          ? Commons.Color.menu.selectedBackground : "transparent"
         // Weather city cards stay borderless in both resting and hover states,
         // matching the clock presentation.
         border.width: 0
@@ -618,11 +619,11 @@ Item {
           Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Style.space(7)
-            Text { text: modelData.weather ? modelData.weather.icon : (modelData.loading ? "󰑐" : ""); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title }
-            Text { text: modelData.weather ? modelData.weather.temp + "°" : "—"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
+            Text { text: modelData.weather ? modelData.weather.icon : (modelData.loading ? "󰑐" : ""); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title }
+            Text { text: modelData.weather ? modelData.weather.temp + "°" : "—"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
           }
-          Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: modelData.name; color: Color.foreground; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-          Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: modelData.error || (modelData.loading ? m.tr("Updating…", "Actualizando…") : ""); color: Color.accent; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+          Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: modelData.name; color: Commons.Color.foreground; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: modelData.error || (modelData.loading ? m.tr("Updating…", "Actualizando…") : ""); color: Commons.Color.accent; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
         }
         MouseArea {
           id: cityCardMouse
@@ -657,9 +658,9 @@ Item {
         width: Style.space(70)
         height: cityCards.height
         radius: Style.cornerRadius
-        color: addMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
+        color: addMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
         border.width: 0
-        Text { anchors.centerIn: parent; text: "󰐕"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.display }
+        Text { anchors.centerIn: parent; text: "󰐕"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.display }
         MouseArea { id: addMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: m.beginAddCity() }
       }
     }
@@ -669,7 +670,7 @@ Item {
       visible: m.mode === "cards" && m.cities.length > 0
       width: parent.width
       height: Style.space(230)
-      color: Color.background
+      color: Commons.Color.background
       radius: Style.cornerRadius
 
       // Locally rendered land, sea, forecast overlay and coastlines; no Canvas animation.
@@ -705,7 +706,7 @@ Item {
             id: placeName
             anchors.centerIn: parent
             text: modelData.name
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.fontFamily; font.pixelSize: Style.font.caption
           }
         }
@@ -716,7 +717,7 @@ Item {
         id: chartMarker
         anchors.centerIn: parent
         width: Style.space(8); height: width; radius: width / 2
-        color: Color.accent
+        color: Commons.Color.accent
         border.width: 0
         z: 5
         visible: chartImage.status === Image.Ready
@@ -725,7 +726,7 @@ Item {
         anchors.left: chartMarker.right; anchors.leftMargin: Style.space(6)
         anchors.verticalCenter: chartMarker.verticalCenter
         text: m.currentCity ? m.currentCity.name : ""
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true
         visible: chartMarker.visible
         z: 6
@@ -754,7 +755,7 @@ Item {
             required property var modelData
             width: layerLabel.width + Style.space(16); height: Style.space(26)
             radius: Style.space(4)
-            color: m.mapLayer === modelData.key ? Color.accent : "rgba(255,255,255,0.15)"
+            color: m.mapLayer === modelData.key ? Commons.Color.accent : "rgba(255,255,255,0.15)"
             border.width: 0
 
             Behavior on color { ColorAnimation { duration: 120 } }
@@ -763,7 +764,7 @@ Item {
               id: layerLabel
               anchors.centerIn: parent
               text: modelData.icon + " " + modelData.label
-              color: m.mapLayer === modelData.key ? Color.background : Color.foreground
+              color: m.mapLayer === modelData.key ? Commons.Color.background : Commons.Color.foreground
               font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true
             }
 
@@ -789,20 +790,20 @@ Item {
           Rectangle {
             required property var modelData
             width: Style.space(28); height: width; radius: Style.space(4)
-            color: Color.menu.selectedBackground
+            color: Commons.Color.menu.selectedBackground
             opacity: modelData.allowed ? 0.95 : 0.35
-            Text { anchors.centerIn: parent; text: modelData.icon; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+            Text { anchors.centerIn: parent; text: modelData.icon; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
             MouseArea { anchors.fill: parent; enabled: modelData.allowed; cursorShape: Qt.PointingHandCursor; onClicked: m.setMapZoom(m.mapZoom + modelData.delta) }
           }
         }
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "×" + Math.pow(2, m.mapZoom - 1); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "×" + Math.pow(2, m.mapZoom - 1); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
       }
 
       Text {
         anchors.top: parent.top; anchors.topMargin: Style.space(7)
         anchors.right: parent.right; anchors.rightMargin: Style.space(12)
         text: m.currentFrame && m.chartData ? Number(m.currentFrame.value).toFixed(m.mapLayer === "rain" ? 1 : 0) + " " + m.chartData.unit : ""
-        color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true
+        color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true
         z: 11
         Rectangle { anchors.fill: parent; anchors.margins: -Style.space(4); z: -1; radius: Style.space(3); color: Qt.rgba(0, 0, 0, 0.65) }
       }
@@ -812,7 +813,7 @@ Item {
         anchors.top: parent.top; anchors.topMargin: Style.space(72)
         visible: m.mapLayer === "rain" && m.currentFrame && !m.currentFrame.hasSignal
         text: m.tr("No measurable rain in view", "Sin lluvia medible en el mapa")
-        color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
+        color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
         z: 10
         Rectangle { anchors.fill: parent; anchors.margins: -Style.space(4); z: -1; radius: Style.space(3); color: Qt.rgba(0, 0, 0, 0.65) }
       }
@@ -826,15 +827,15 @@ Item {
         visible: m.chartData && m.chartData.frames && m.chartData.frames.length > 1
         Rectangle {
           width: Style.space(26); height: Style.space(24); radius: Style.space(4)
-          color: Color.menu.selectedBackground
-          Text { anchors.centerIn: parent; text: m.playing ? "\uf04c" : "\uf04b"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+          color: Commons.Color.menu.selectedBackground
+          Text { anchors.centerIn: parent; text: m.playing ? "\uf04c" : "\uf04b"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
           MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.playing = !m.playing }
         }
         Text {
           anchors.verticalCenter: parent.verticalCenter
           width: Style.space(83)
           text: m.currentFrame ? m.frameTime(m.currentFrame.valid) : ""
-          color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true
+          color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true
         }
         Row {
           anchors.verticalCenter: parent.verticalCenter
@@ -846,12 +847,12 @@ Item {
               width: Math.min(Style.space(28), Math.max(Style.space(8),
                 (chartPanel.width - Style.space(280)) / Math.max(1, m.chartData.frames.length)))
               height: Style.space(7); radius: height / 2
-              color: index === m.frameIndex ? Color.accent : Color.menu.selectedBackground
+              color: index === m.frameIndex ? Commons.Color.accent : Commons.Color.menu.selectedBackground
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { m.playing = false; m.frameIndex = index } }
             }
           }
         }
-        Text { anchors.verticalCenter: parent.verticalCenter; text: m.tr("FORECAST", "PRONÓSTICO"); color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+        Text { anchors.verticalCenter: parent.verticalCenter; text: m.tr("FORECAST", "PRONÓSTICO"); color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
       }
 
       Text {
@@ -859,7 +860,7 @@ Item {
         anchors.bottom: parent.bottom; anchors.bottomMargin: Style.space(28)
         visible: m.chartData && m.chartData.snapshot && m.currentFrame
         text: m.tr("SNAPSHOT · ", "CAPTURA · ") + (m.currentFrame ? m.frameTime(m.currentFrame.valid) : "")
-        color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
+        color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
         z: 10
         Rectangle { anchors.fill: parent; anchors.margins: -Style.space(4); z: -1; radius: Style.space(3); color: Qt.rgba(0, 0, 0, 0.65) }
       }
@@ -881,10 +882,10 @@ Item {
               required property var modelData
               spacing: Style.space(3)
               Rectangle { anchors.verticalCenter: parent.verticalCenter; width: Style.space(9); height: width; radius: Style.space(2); color: modelData.color }
-              Text { text: modelData.label; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+              Text { text: modelData.label; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
             }
           }
-          Text { text: m.chartData ? m.chartData.unit : ""; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+          Text { text: m.chartData ? m.chartData.unit : ""; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
         }
       }
 
@@ -898,11 +899,11 @@ Item {
           anchors.right: parent.right
           visible: m.chartData && m.chartData.flowMarkers
           text: m.tr("ARROWS: 10 M WIND", "FLECHAS: VIENTO 10 M")
-          color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
+          color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
           Rectangle { anchors.fill: parent; anchors.margins: -Style.space(3); z: -1; radius: Style.space(3); color: Qt.rgba(0, 0, 0, 0.62) }
         }
-        Text { anchors.right: parent.right; text: m.chartData ? m.chartData.scaleKm + " km" : ""; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
-        Rectangle { width: m.chartData ? m.chartData.scalePx * chartImage.paintedWidth / 1024 : 0; height: Style.space(2); color: Color.foreground }
+        Text { anchors.right: parent.right; text: m.chartData ? m.chartData.scaleKm + " km" : ""; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+        Rectangle { width: m.chartData ? m.chartData.scalePx * chartImage.paintedWidth / 1024 : 0; height: Style.space(2); color: Commons.Color.foreground }
       }
 
       // Loading indicator while the bounded API request or PNG render completes.
@@ -910,14 +911,14 @@ Item {
         anchors.centerIn: parent
         visible: m._chartLoading && chartImage.status !== Image.Ready
         text: "\uf110"
-        color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.display
+        color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.display
         RotationAnimator on rotation { from: 0; to: 360; duration: 1200; loops: Animation.Infinite; running: parent.visible }
       }
 
       Text {
         x: Style.space(14); y: Style.space(8)
         text: (m.currentCity ? m.currentCity.name.toUpperCase() + " · " : "") + layerTitle()
-        color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true
+        color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true
         z: 10
         Rectangle { anchors.fill: parent; anchors.margins: -Style.space(4); z: -1; radius: Style.space(3); color: Qt.rgba(0, 0, 0, 0.45) }
       }
@@ -926,7 +927,7 @@ Item {
         anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.margins: Style.space(10)
         width: parent.width - Style.space(20)
         text: (m.chartData && m.chartData.stale ? m.tr("STALE · ", "ANTIGUO · ") : "") + (m.chartData && m.chartData.licence ? m.chartData.licence : "ECMWF IFS · Open-Meteo CC-BY-4.0") + " · Natural Earth"
-        color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
+        color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption
         elide: Text.ElideRight
         z: 10
         Rectangle { anchors.fill: parent; anchors.margins: -Style.space(4); z: -1; radius: Style.space(3); color: Qt.rgba(0, 0, 0, 0.45) }
@@ -942,10 +943,10 @@ Item {
         Row {
           required property var modelData
           spacing: Style.space(8)
-          Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.icon; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.display }
+          Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.icon; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.display }
           Column {
-            Text { text: Model.dayName(modelData.date).toUpperCase(); color: Qt.darker(Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
-            Text { text: modelData.maxC + "°  " + modelData.minC + "°"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+            Text { text: Model.dayName(modelData.date).toUpperCase(); color: Qt.darker(Commons.Color.foreground, 1.35); font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+            Text { text: modelData.maxC + "°  " + modelData.minC + "°"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
           }
         }
       }
@@ -955,7 +956,7 @@ Item {
       width: parent.width
       horizontalAlignment: Text.AlignHCenter
       text: m.statusText || (m.mode === "cards" ? "←/→ " + m.tr("switch", "cambiar") + "  ·  Enter " + m.tr("activate", "activar") + "  ·  E edit  ·  A add  ·  U/D reorder  ·  Del remove  ·  R refresh" : "")
-      color: Qt.darker(Color.foreground, 1.4)
+      color: Qt.darker(Commons.Color.foreground, 1.4)
       font.family: Style.fontFamily
       font.pixelSize: Style.font.caption
     }
@@ -965,19 +966,19 @@ Item {
     anchors.fill: parent
     visible: m.mode === "remove" || m.mode === "nearby"
     z: 10
-    color: Qt.rgba(Color.background.r, Color.background.g, Color.background.b, 0.92)
+    color: Qt.rgba(Commons.Color.background.r, Commons.Color.background.g, Commons.Color.background.b, 0.92)
     Column {
       anchors.centerIn: parent
       spacing: Style.space(14)
       Text {
         anchors.horizontalCenter: parent.horizontalCenter
         text: m.mode === "remove" ? m.tr("Remove city?", "¿Eliminar ciudad?") : m.tr("Add nearby city anyway?", "¿Agregar la ciudad cercana de todos modos?")
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: Style.fontFamily
         font.pixelSize: Style.font.title
         font.bold: true
       }
-      Text { anchors.horizontalCenter: parent.horizontalCenter; text: m.mode === "nearby" ? m.statusText : (m.cities[m.selectedCityIndex] ? m.cities[m.selectedCityIndex].displayName || m.cities[m.selectedCityIndex].name : ""); color: Qt.darker(Color.foreground, 1.3); font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+      Text { anchors.horizontalCenter: parent.horizontalCenter; text: m.mode === "nearby" ? m.statusText : (m.cities[m.selectedCityIndex] ? m.cities[m.selectedCityIndex].displayName || m.cities[m.selectedCityIndex].name : ""); color: Qt.darker(Commons.Color.foreground, 1.3); font.family: Style.fontFamily; font.pixelSize: Style.font.body }
       Row {
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: Style.space(8)
@@ -987,8 +988,8 @@ Item {
             required property int index
             required property string modelData
             width: Style.space(112); height: Style.space(34); radius: Style.cornerRadius
-            color: index === m.confirmationChoice ? Color.accent : Color.menu.selectedBackground
-            Text { anchors.centerIn: parent; text: modelData; color: index === m.confirmationChoice ? Color.background : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+            color: index === m.confirmationChoice ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+            Text { anchors.centerIn: parent; text: modelData; color: index === m.confirmationChoice ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { m.confirmationChoice = index; if (m.mode === "remove") m.removeSelected(index === 1); else m.confirmNearby(index === 1) } }
           }
         }

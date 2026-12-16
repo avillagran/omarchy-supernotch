@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import qs.Commons
+import qs.Commons as Commons
 
 // Animated card backgrounds. Each background is a self-contained Item that
 // fills its parent (the cardSurface). They all read root.cursorNX / cursorNY
@@ -27,7 +28,7 @@ Item {
       width: parent.width * 0.6; height: parent.height * 0.55
       x: parent.width * 0.05 + driftA.dx + bgRoot.cx * Style.space(46)
       y: parent.height * 0.02 + driftA.dy + bgRoot.cy * Style.space(26)
-      radius: width / 2; color: Color.accent; opacity: 0.72
+      radius: width / 2; color: Commons.Color.accent; opacity: 0.72
       layer.enabled: true; layer.effect: MultiEffect { blurEnabled: true; blurMax: 90; blur: 1.0 }
       Item { id: driftA; property real dx: 0; property real dy: 0
         SequentialAnimation on dx { loops: Animation.Infinite; running: bgRoot.opened
@@ -43,7 +44,7 @@ Item {
       width: parent.width * 0.5; height: parent.height * 0.48
       x: parent.width * 0.45 + driftB.dx - bgRoot.cx * Style.space(30)
       y: parent.height * 0.42 + driftB.dy - bgRoot.cy * Style.space(18)
-      radius: width / 2; color: Qt.lighter(Color.accent, 1.35); opacity: 0.55
+      radius: width / 2; color: Qt.lighter(Commons.Color.accent, 1.35); opacity: 0.55
       layer.enabled: true; layer.effect: MultiEffect { blurEnabled: true; blurMax: 100; blur: 1.0 }
       Item { id: driftB; property real dx: 0; property real dy: 0
         SequentialAnimation on dx { loops: Animation.Infinite; running: bgRoot.opened
@@ -59,7 +60,7 @@ Item {
       width: parent.width * 0.38; height: parent.height * 0.38
       x: parent.width * 0.32 + driftC.dx + bgRoot.cx * Style.space(24)
       y: parent.height * 0.22 + driftC.dy + bgRoot.cy * Style.space(14)
-      radius: width / 2; color: Qt.darker(Color.accent, 1.4); opacity: 0.45
+      radius: width / 2; color: Qt.darker(Commons.Color.accent, 1.4); opacity: 0.45
       layer.enabled: true; layer.effect: MultiEffect { blurEnabled: true; blurMax: 80; blur: 1.0 }
       Item { id: driftC; property real dx: 0; property real dy: 0
         SequentialAnimation on dx { loops: Animation.Infinite; running: bgRoot.opened
@@ -117,11 +118,11 @@ Item {
         width: 26 + (index * 7) % 34; height: width
         x: parent.width * (0.08 + (index * 0.13) % 0.8) + bgRoot.cx * Style.space(14 + index * 5)
         y: parent.height * (0.1 + (index * 0.11) % 0.75) + bgRoot.cy * Style.space(10 + index * 4)
-        color: index % 3 === 0 ? Color.accent : (index % 3 === 1 ? Qt.lighter(Color.accent, 1.4) : Qt.darker(Color.accent, 1.3))
+        color: index % 3 === 0 ? Commons.Color.accent : (index % 3 === 1 ? Qt.lighter(Commons.Color.accent, 1.4) : Qt.darker(Commons.Color.accent, 1.3))
         opacity: 0.6
         rotation: 45
         radius: width * 0.1
-        border.color: Color.foreground; border.width: 1
+        border.color: Commons.Color.foreground; border.width: 1
         NumberAnimation on scale { loops: Animation.Infinite; running: bgRoot.opened
           to: 1.12; duration: 2400 + index * 260; easing.type: Easing.InOutSine }
       }
@@ -178,7 +179,7 @@ Item {
         x: -parent.width * 0.1 + wv.dx + bgRoot.cx * Style.space(18 + index * 6)
         y: parent.height * (0.15 + index * 0.16) - height / 2
         radius: height
-        color: index % 2 ? Color.accent : Qt.lighter(Color.accent, 1.25)
+        color: index % 2 ? Commons.Color.accent : Qt.lighter(Commons.Color.accent, 1.25)
         opacity: 0.4 + index * 0.04
         transform: Scale { id: wscale; yScale: 1 }
         layer.enabled: true; layer.effect: MultiEffect { blurEnabled: true; blurMax: 30; blur: 1.0 }

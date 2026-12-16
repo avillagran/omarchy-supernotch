@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // SuperNotch — the living center "notch" pill. Shows an animated icon + status,
@@ -89,7 +90,7 @@ BarWidget {
     anchors.centerIn: pill
     width: pill.width * 0.8; height: pill.height * 2.4
     radius: height / 2
-    color: Color.accent
+    color: Commons.Color.accent
     opacity: 0
     z: -1
     layer.enabled: true
@@ -119,7 +120,7 @@ BarWidget {
     anchors.centerIn: parent
     radius: height / 2
     opacity: 1.0
-    border.color: Color.accent
+    border.color: Commons.Color.accent
     border.width: 2
     // subtle scale on press (driven by inner clicker)
     scale: bgClicker.pressed ? 0.94 : (1.0 + 0.04 * Math.min(1, b))
@@ -141,8 +142,8 @@ BarWidget {
     property int tickIdx: 0
     property bool editing: root.notchInsetEditing
     color: editing
-      ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.42)
-      : Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.16)
+      ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.42)
+      : Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.16)
     Behavior on color { ColorAnimation { duration: 160 } }
     readonly property real usableW: Math.max(0, pill.width - notchInset)
     readonly property bool showAll: pill.enabledList.length > 0 && pill.usableW >= Math.max(1, pill.enabledList.length) * 90
@@ -165,7 +166,7 @@ BarWidget {
       anchors.horizontalCenter: parent.horizontalCenter
       width: root.notchInset
       height: parent.height
-      color: Color.background
+      color: Commons.Color.background
       visible: root.darkCenter
       z: 0
     }
@@ -198,8 +199,8 @@ BarWidget {
             height: childrenRect.height; width: childrenRect.width
             Row {
               spacing: Style.space(6)
-              Text { text: (modelData.icon || "◇"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
-              MarqueeText { text: (modelData.text || modelData.key); color: Color.foreground; fontFamily: Style.fontFamily; fontSize: Style.font.bodySmall; maxW: pill.leftItemW }
+              Text { text: (modelData.icon || "◇"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
+              MarqueeText { text: (modelData.text || modelData.key); color: Commons.Color.foreground; fontFamily: Style.fontFamily; fontSize: Style.font.bodySmall; maxW: pill.leftItemW }
             }
             MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (panelLoader.item && panelLoader.item.openPlugin) panelLoader.item.openPlugin(modelData.key); else root.clickToggle() } }
           }
@@ -230,8 +231,8 @@ BarWidget {
             height: childrenRect.height; width: childrenRect.width
             Row {
               spacing: Style.space(6)
-              Text { text: (modelData.icon || "◇"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
-              MarqueeText { text: (modelData.text || modelData.key); color: Color.foreground; fontFamily: Style.fontFamily; fontSize: Style.font.bodySmall; maxW: pill.rightItemW }
+              Text { text: (modelData.icon || "◇"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
+              MarqueeText { text: (modelData.text || modelData.key); color: Commons.Color.foreground; fontFamily: Style.fontFamily; fontSize: Style.font.bodySmall; maxW: pill.rightItemW }
             }
             MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (panelLoader.item && panelLoader.item.openPlugin) panelLoader.item.openPlugin(modelData.key); else root.clickToggle() } }
           }
@@ -256,8 +257,8 @@ BarWidget {
           height: childrenRect.height
           Row {
             spacing: Style.space(6)
-            Text { text: (modelData.icon || "◇"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
-            MarqueeText { text: (modelData.text || modelData.key); color: Color.foreground; fontFamily: Style.fontFamily; fontSize: Style.font.bodySmall; maxW: pill.halfW - Style.space(30) }
+            Text { text: (modelData.icon || "◇"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
+            MarqueeText { text: (modelData.text || modelData.key); color: Commons.Color.foreground; fontFamily: Style.fontFamily; fontSize: Style.font.bodySmall; maxW: pill.halfW - Style.space(30) }
           }
           MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (panelLoader.item && panelLoader.item.openPlugin) panelLoader.item.openPlugin(modelData.key); else root.clickToggle() } }
         }
@@ -270,7 +271,7 @@ BarWidget {
       anchors.centerIn: parent
       visible: !root.bar.vertical && pill.enabledList.length === 0
       text: root.barIcon
-      color: Color.foreground
+      color: Commons.Color.foreground
       font.family: Style.fontFamily
       font.pixelSize: Style.font.body
     }
@@ -290,7 +291,7 @@ BarWidget {
         Item {
           Text {
             text: (modelData.icon || "◇")
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.fontFamily
             font.pixelSize: Style.font.body
             anchors.horizontalCenter: parent.horizontalCenter

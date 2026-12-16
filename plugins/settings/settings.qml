@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // SuperNotch plugin: Settings — live tuning for the notch + card.
@@ -32,11 +33,11 @@ Item {
       implicitWidth: 100; implicitHeight: Style.space(7)
       x: s.leftPadding; y: s.topPadding + s.availableHeight / 2 - height / 2
       width: s.availableWidth; height: Style.space(7); radius: Style.space(4)
-      color: Qt.rgba(Color.background.r, Color.background.g, Color.background.b, 0.9)
-      border.color: Color.popups.border; border.width: 1
+      color: Qt.rgba(Commons.Color.background.r, Commons.Color.background.g, Commons.Color.background.b, 0.9)
+      border.color: Commons.Color.popups.border; border.width: 1
       Rectangle {
         width: s.visualPosition * parent.width; height: parent.height
-        radius: parent.height / 2; color: Color.accent
+        radius: parent.height / 2; color: Commons.Color.accent
       }
     }
     handle: Rectangle {
@@ -44,8 +45,8 @@ Item {
       x: s.leftPadding + s.visualPosition * (s.availableWidth - width)
       y: s.topPadding + s.availableHeight / 2 - height / 2
       width: Style.space(16); height: Style.space(16); radius: Style.space(8)
-      color: Color.foreground
-      border.color: Color.accent; border.width: 2
+      color: Commons.Color.foreground
+      border.color: Commons.Color.accent; border.width: 2
       scale: s.pressed ? 1.25 : 1.0
       Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutBack; easing.overshoot: 2.2 } }
     }
@@ -61,7 +62,7 @@ Item {
     height: Style.space(26)
     Text {
       text: tr.label
-      color: Color.foreground; font.pixelSize: Style.font.bodySmall
+      color: Commons.Color.foreground; font.pixelSize: Style.font.bodySmall
       anchors.verticalCenter: parent.verticalCenter
       anchors.left: parent.left
       elide: Text.ElideRight
@@ -70,14 +71,14 @@ Item {
     Rectangle {
       anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       width: Style.space(42); height: Style.space(23); radius: Style.space(12)
-      color: tr.checked ? Color.accent : Color.menu.selectedBackground
-      border.color: tr.checked ? Color.accent : Color.popups.border; border.width: 1
+      color: tr.checked ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+      border.color: tr.checked ? Commons.Color.accent : Commons.Color.popups.border; border.width: 1
       Behavior on color { ColorAnimation { duration: 160 } }
       Rectangle {
         width: Style.space(16); height: Style.space(16); radius: Style.space(8)
         y: Style.space(3.5)
         x: tr.checked ? parent.width - width - Style.space(3.5) : Style.space(3.5)
-        color: tr.checked ? Color.background : Qt.darker(Color.foreground, 1.5)
+        color: tr.checked ? Commons.Color.background : Qt.darker(Commons.Color.foreground, 1.5)
         Behavior on x { NumberAnimation { duration: 170; easing.type: Easing.OutBack } }
         Behavior on color { ColorAnimation { duration: 160 } }
       }
@@ -99,13 +100,13 @@ Item {
     opacity: gb.enabled ? 1.0 : 0.28
     Rectangle {
       anchors.fill: parent; radius: Style.space(5)
-      color: ma.containsMouse ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.18) : "transparent"
-      border.color: Color.popups.border; border.width: 1
+      color: ma.containsMouse ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18) : "transparent"
+      border.color: Commons.Color.popups.border; border.width: 1
       Behavior on color { ColorAnimation { duration: 120 } }
     }
     Text {
       anchors.centerIn: parent; text: gb.glyph
-      color: gb.enabled ? Color.foreground : Color.popups.border
+      color: gb.enabled ? Commons.Color.foreground : Commons.Color.popups.border
       font.pixelSize: Style.font.caption; font.family: Style.fontFamily
     }
     MouseArea {
@@ -123,20 +124,20 @@ Item {
     width: Style.space(58); height: Style.space(20)
     Rectangle {
       anchors.fill: parent; radius: height / 2
-      color: Color.popups.background
-      border.color: Color.popups.border; border.width: 1
+      color: Commons.Color.popups.background
+      border.color: Commons.Color.popups.border; border.width: 1
       Row {
         anchors.centerIn: parent
         Rectangle {
           width: Style.space(26); height: Style.space(15); radius: Style.space(7.5)
-          color: (root && root.sideOf(ss.sideKey) === "left") ? Color.accent : "transparent"
-          Text { anchors.centerIn: parent; text: "◀"; color: (root && root.sideOf(ss.sideKey) === "left") ? Color.background : Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption; font.family: Style.fontFamily }
+          color: (root && root.sideOf(ss.sideKey) === "left") ? Commons.Color.accent : "transparent"
+          Text { anchors.centerIn: parent; text: "◀"; color: (root && root.sideOf(ss.sideKey) === "left") ? Commons.Color.background : Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption; font.family: Style.fontFamily }
           MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: if (root) root.setSide(ss.sideKey, "left") }
         }
         Rectangle {
           width: Style.space(26); height: Style.space(15); radius: Style.space(7.5)
-          color: (root && root.sideOf(ss.sideKey) !== "left") ? Color.accent : "transparent"
-          Text { anchors.centerIn: parent; text: "▶"; color: (root && root.sideOf(ss.sideKey) !== "left") ? Color.background : Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption; font.family: Style.fontFamily }
+          color: (root && root.sideOf(ss.sideKey) !== "left") ? Commons.Color.accent : "transparent"
+          Text { anchors.centerIn: parent; text: "▶"; color: (root && root.sideOf(ss.sideKey) !== "left") ? Commons.Color.background : Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption; font.family: Style.fontFamily }
           MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: if (root) root.setSide(ss.sideKey, "right") }
         }
       }
@@ -151,14 +152,14 @@ Item {
 
     Text {
       text: "⚙ " + (root ? root.t(root.uiLang, "settings") : "Settings")
-      color: Color.foreground; font.pixelSize: Style.font.body; font.bold: true
+      color: Commons.Color.foreground; font.pixelSize: Style.font.body; font.bold: true
     }
-    Rectangle { width: parent.width; height: 1; color: Color.popups.border; opacity: 0.5 }
+    Rectangle { width: parent.width; height: 1; color: Commons.Color.popups.border; opacity: 0.5 }
 
     // ── Mostrar en el notch: one compact row per plugin ──
     Text {
       text: root ? root.t(root.uiLang, "showInNotch") : "Mostrar en el notch"
-      color: Color.foreground; font.pixelSize: Style.font.caption; font.bold: true
+      color: Commons.Color.foreground; font.pixelSize: Style.font.caption; font.bold: true
     }
     Repeater {
       id: notchRep
@@ -188,7 +189,7 @@ Item {
           anchors.verticalCenter: parent.verticalCenter
           anchors.right: sideSel.left; anchors.rightMargin: Style.space(8)
           text: (modelData.label && (modelData.label[root.uiLang] || modelData.label.en)) || modelData.key
-          color: Color.foreground; font.pixelSize: Style.font.bodySmall
+          color: Commons.Color.foreground; font.pixelSize: Style.font.bodySmall
           elide: Text.ElideRight
         }
         SideSelect {
@@ -202,14 +203,14 @@ Item {
           id: tg
           anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
           width: Style.space(42); height: Style.space(23); radius: Style.space(12)
-          color: (root && root.isNotch(modelData.key)) ? Color.accent : Color.menu.selectedBackground
-          border.color: (root && root.isNotch(modelData.key)) ? Color.accent : Color.popups.border; border.width: 1
+          color: (root && root.isNotch(modelData.key)) ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+          border.color: (root && root.isNotch(modelData.key)) ? Commons.Color.accent : Commons.Color.popups.border; border.width: 1
           Behavior on color { ColorAnimation { duration: 160 } }
           Rectangle {
             width: Style.space(16); height: Style.space(16); radius: Style.space(8)
             y: Style.space(3.5)
             x: (root && root.isNotch(modelData.key)) ? parent.width - width - Style.space(3.5) : Style.space(3.5)
-            color: (root && root.isNotch(modelData.key)) ? Color.background : Qt.darker(Color.foreground, 1.5)
+            color: (root && root.isNotch(modelData.key)) ? Commons.Color.background : Qt.darker(Commons.Color.foreground, 1.5)
             Behavior on x { NumberAnimation { duration: 170; easing.type: Easing.OutBack } }
           }
           MouseArea {
@@ -223,15 +224,15 @@ Item {
     // ── Centrar: restore the bar's center anchor (drag can move the pill) ──
     Rectangle {
       width: parent.width; height: Style.space(30); radius: Style.space(8)
-      color: centerMa.containsMouse ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.16) : "transparent"
-      border.color: Color.accent; border.width: 1
+      color: centerMa.containsMouse ? Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.16) : "transparent"
+      border.color: Commons.Color.accent; border.width: 1
       Behavior on color { ColorAnimation { duration: 140 } }
       Row {
         anchors.centerIn: parent; spacing: Style.space(8)
-        Text { text: "⌖"; color: Color.accent; font.pixelSize: Style.font.bodySmall; font.family: Style.fontFamily }
+        Text { text: "⌖"; color: Commons.Color.accent; font.pixelSize: Style.font.bodySmall; font.family: Style.fontFamily }
         Text {
           text: root ? root.t(root.uiLang, "centerNotch") : "Center notch"
-          color: Color.accent; font.pixelSize: Style.font.bodySmall; font.bold: true
+          color: Commons.Color.accent; font.pixelSize: Style.font.bodySmall; font.bold: true
         }
       }
       MouseArea {
@@ -248,8 +249,8 @@ Item {
         width: (parent.width - Style.space(16)) / 2; spacing: Style.space(4)
         Item {
           width: parent.width; height: lab1.implicitHeight
-          Text { id: lab1; anchors.left: parent.left; text: root ? root.t(root.uiLang, "notchWidth") : "Notch width"; color: Color.foreground; font.pixelSize: Style.font.caption }
-          Text { anchors.right: parent.right; text: Math.round(cardWSlider.value) + " %"; color: Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
+          Text { id: lab1; anchors.left: parent.left; text: root ? root.t(root.uiLang, "notchWidth") : "Notch width"; color: Commons.Color.foreground; font.pixelSize: Style.font.caption }
+          Text { anchors.right: parent.right; text: Math.round(cardWSlider.value) + " %"; color: Commons.Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
         }
         ThemedSlider {
           id: cardWSlider
@@ -267,8 +268,8 @@ Item {
         width: (parent.width - Style.space(16)) / 2; spacing: Style.space(4)
         Item {
           width: parent.width; height: lab2.implicitHeight
-          Text { id: lab2; anchors.left: parent.left; text: root ? root.t(root.uiLang, "cardW") : "Panel width"; color: Color.foreground; font.pixelSize: Style.font.caption }
-          Text { anchors.right: parent.right; text: Math.round(panelWSlider.value) + " %"; color: Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
+          Text { id: lab2; anchors.left: parent.left; text: root ? root.t(root.uiLang, "cardW") : "Panel width"; color: Commons.Color.foreground; font.pixelSize: Style.font.caption }
+          Text { anchors.right: parent.right; text: Math.round(panelWSlider.value) + " %"; color: Commons.Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
         }
         ThemedSlider {
           id: panelWSlider
@@ -288,8 +289,8 @@ Item {
       width: parent.width; spacing: Style.space(4)
       Item {
         width: parent.width; height: labI.implicitHeight
-        Text { id: labI; anchors.left: parent.left; text: root ? root.t(root.uiLang, "notchInset") : "Notch interior"; color: Color.foreground; font.pixelSize: Style.font.caption }
-        Text { anchors.right: parent.right; text: Math.round(insetSlider.value) + " %"; color: Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
+        Text { id: labI; anchors.left: parent.left; text: root ? root.t(root.uiLang, "notchInset") : "Notch interior"; color: Commons.Color.foreground; font.pixelSize: Style.font.caption }
+        Text { anchors.right: parent.right; text: Math.round(insetSlider.value) + " %"; color: Commons.Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
       }
       ThemedSlider {
         id: insetSlider
@@ -308,7 +309,7 @@ Item {
     // ── animated background picker ──
     Column {
       width: parent.width; spacing: Style.space(4)
-      Text { text: root ? root.t(root.uiLang, "background") : "Background"; color: Color.foreground; font.pixelSize: Style.font.caption }
+      Text { text: root ? root.t(root.uiLang, "background") : "Background"; color: Commons.Color.foreground; font.pixelSize: Style.font.caption }
       Flow {
         width: parent.width; spacing: Style.space(6)
         Repeater {
@@ -321,8 +322,8 @@ Item {
           ]
           Rectangle {
             width: Style.space(44); height: Style.space(34); radius: Style.space(8)
-            color: (root && root.bg === modelData.key) ? Color.accent : Color.menu.selectedBackground
-            border.color: (root && root.bg === modelData.key) ? Color.accent : Color.popups.border
+            color: (root && root.bg === modelData.key) ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+            border.color: (root && root.bg === modelData.key) ? Commons.Color.accent : Commons.Color.popups.border
             border.width: (root && root.bg === modelData.key) ? 2 : 1
             Behavior on color { ColorAnimation { duration: 160 } }
             Text {
@@ -345,8 +346,8 @@ Item {
         width: (parent.width - Style.space(16)) / 2; spacing: Style.space(4)
         Item {
           width: parent.width; height: labB.implicitHeight
-          Text { id: labB; anchors.left: parent.left; text: root ? root.t(root.uiLang, "bgBlur") : "Blur"; color: Color.foreground; font.pixelSize: Style.font.caption; elide: Text.ElideRight; width: parent.width - Style.space(50) }
-          Text { anchors.right: parent.right; text: Math.round(blurSlider.value) + " / 20"; color: Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
+          Text { id: labB; anchors.left: parent.left; text: root ? root.t(root.uiLang, "bgBlur") : "Blur"; color: Commons.Color.foreground; font.pixelSize: Style.font.caption; elide: Text.ElideRight; width: parent.width - Style.space(50) }
+          Text { anchors.right: parent.right; text: Math.round(blurSlider.value) + " / 20"; color: Commons.Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
         }
         ThemedSlider {
           id: blurSlider
@@ -359,8 +360,8 @@ Item {
         width: (parent.width - Style.space(16)) / 2; spacing: Style.space(4)
         Item {
           width: parent.width; height: labO.implicitHeight
-          Text { id: labO; anchors.left: parent.left; text: root ? root.t(root.uiLang, "bgOpacity") : "Transparency"; color: Color.foreground; font.pixelSize: Style.font.caption; elide: Text.ElideRight; width: parent.width - Style.space(50) }
-          Text { anchors.right: parent.right; text: Math.round(opacitySlider.value) + "%"; color: Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
+          Text { id: labO; anchors.left: parent.left; text: root ? root.t(root.uiLang, "bgOpacity") : "Transparency"; color: Commons.Color.foreground; font.pixelSize: Style.font.caption; elide: Text.ElideRight; width: parent.width - Style.space(50) }
+          Text { anchors.right: parent.right; text: Math.round(opacitySlider.value) + "%"; color: Commons.Color.accent; font.pixelSize: Style.font.caption; font.bold: true }
         }
         ThemedSlider {
           id: opacitySlider

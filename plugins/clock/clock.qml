@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import QtQuick.Effects
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -205,8 +206,8 @@ Item {
             anchors.baseline: heroDate.baseline
             text: ""
             color: heroMouse.containsMouse
-              ? Style.hoverStateColor(Color.foreground, Color.accent)
-              : Color.foreground
+              ? Style.hoverStateColor(Commons.Color.foreground, Commons.Color.accent)
+              : Commons.Color.foreground
             font.family: Style.fontFamily
             font.pixelSize: 48
           }
@@ -215,8 +216,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: Qt.formatDate(m.today, "MMMM d")
             color: heroMouse.containsMouse
-              ? Style.hoverStateColor(Color.foreground, Color.accent)
-              : Color.foreground
+              ? Style.hoverStateColor(Commons.Color.foreground, Commons.Color.accent)
+              : Commons.Color.foreground
             font.family: Style.fontFamily
             font.pixelSize: 52
             font.bold: true
@@ -264,7 +265,7 @@ Item {
                     id: cityTime
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: modelData.time
-                    color: modelData.primary ? Color.accent : Color.urgent
+                    color: modelData.primary ? Commons.Color.accent : Commons.Color.urgent
                     font.family: Style.fontFamily
                     font.pixelSize: Style.font.display
                     font.bold: modelData.primary
@@ -278,7 +279,7 @@ Item {
                     z: 2
                     text: "󰅖"
                     visible: !modelData.local && clockHover.containsMouse
-                    color: Style.hoverStateColor(Color.foreground, Color.accent)
+                    color: Style.hoverStateColor(Commons.Color.foreground, Commons.Color.accent)
                     font.family: Style.fontFamily
                     font.pixelSize: Style.font.bodySmall
                     MouseArea {
@@ -303,7 +304,7 @@ Item {
                 Text {
                   anchors.horizontalCenter: parent.horizontalCenter
                   text: modelData.name.toUpperCase()
-                  color: modelData.primary ? Color.accent : Color.urgent
+                  color: modelData.primary ? Commons.Color.accent : Commons.Color.urgent
                   font.family: Style.fontFamily
                   font.pixelSize: Style.font.caption
                   font.letterSpacing: 1
@@ -316,7 +317,7 @@ Item {
             Text {
               anchors.verticalCenter: parent.verticalCenter
               text: "󰐕"
-              color: addMouse.containsMouse ? Style.hoverStateColor(Color.foreground, Color.accent) : Qt.darker(Color.foreground, 1.5)
+              color: addMouse.containsMouse ? Style.hoverStateColor(Commons.Color.foreground, Commons.Color.accent) : Qt.darker(Commons.Color.foreground, 1.5)
               font.family: Style.fontFamily
               font.pixelSize: Style.font.title
               MouseArea {
@@ -335,8 +336,8 @@ Item {
             visible: m.worldClocks.length > 0
             width: Math.min(calendarScroll.width, Style.space(980)); height: Style.space(290)
             anchors.horizontalCenter: parent.horizontalCenter
-            radius: Style.cornerRadius; color: Color.menu.selectedBackground; border.width: 0
-            Text { x: Style.space(14); y: Style.space(10); text: "WORLD TIME · EQUAL EARTH"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+            radius: Style.cornerRadius; color: Commons.Color.menu.selectedBackground; border.width: 0
+            Text { x: Style.space(14); y: Style.space(10); text: "WORLD TIME · EQUAL EARTH"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
             Item {
               id: worldMap
               width: Math.min(parent.width - Style.space(24), (timeLabels.y - y - Style.space(8)) * 1200 / 570)
@@ -346,7 +347,7 @@ Item {
                 id: worldMapImage
                 anchors.fill: parent; source: "../../assets/world-equal-earth.svg"; fillMode: Image.PreserveAspectFit
                 layer.enabled: true
-                layer.effect: MultiEffect { colorization: 1.0; colorizationColor: Color.foreground; opacity: 0.62 }
+                layer.effect: MultiEffect { colorization: 1.0; colorizationColor: Commons.Color.foreground; opacity: 0.62 }
               }
               Repeater {
                 model: m.worldClocks
@@ -359,8 +360,8 @@ Item {
                   y: worldMapImage.y + (worldMapImage.height - worldMapImage.paintedHeight) / 2 + point.y - height / 2
                   width: Math.max(Style.space(80), mapCityLabel.implicitWidth); height: Style.space(34)
                   visible: mapped
-                  Text { anchors.centerIn: parent; text: "󰧞"; color: modelData.primary ? Color.accent : Color.urgent; font.family: Style.fontFamily; font.pixelSize: Style.font.title }
-                  Text { id: mapCityLabel; anchors.top: parent.verticalCenter; anchors.topMargin: Style.space(2); anchors.horizontalCenter: parent.horizontalCenter; text: modelData.name + "  " + modelData.time; color: modelData.primary ? Color.accent : Color.urgent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true; horizontalAlignment: Text.AlignHCenter }
+                  Text { anchors.centerIn: parent; text: "󰧞"; color: modelData.primary ? Commons.Color.accent : Commons.Color.urgent; font.family: Style.fontFamily; font.pixelSize: Style.font.title }
+                  Text { id: mapCityLabel; anchors.top: parent.verticalCenter; anchors.topMargin: Style.space(2); anchors.horizontalCenter: parent.horizontalCenter; text: modelData.name + "  " + modelData.time; color: modelData.primary ? Commons.Color.accent : Commons.Color.urgent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true; horizontalAlignment: Text.AlignHCenter }
                   MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.selectClock(modelData.tz) }
                 }
               }
@@ -371,7 +372,7 @@ Item {
               spacing: Style.space(8)
               Repeater {
                 model: m.worldClocks
-                Text { required property var modelData; width: Math.max(Style.space(54), (timeLabels.width - Style.space(8) * Math.max(0, m.worldClocks.length - 1)) / Math.max(1, m.worldClocks.length)); text: modelData.name.toUpperCase() + "  " + modelData.time; color: modelData.primary ? Color.accent : Color.urgent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
+                Text { required property var modelData; width: Math.max(Style.space(54), (timeLabels.width - Style.space(8) * Math.max(0, m.worldClocks.length - 1)) / Math.max(1, m.worldClocks.length)); text: modelData.name.toUpperCase() + "  " + modelData.time; color: modelData.primary ? Commons.Color.accent : Commons.Color.urgent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                   MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.selectClock(modelData.tz) }
                 }
               }
@@ -392,7 +393,7 @@ Item {
               height: Style.space(32)
               anchors.horizontalCenter: parent.horizontalCenter
               placeholderText: root ? root.t(root.uiLang, "addCity") : "Add city"
-              Rectangle { anchors.fill: parent; radius: Style.space(8); color: Color.menu.selectedBackground; border.color: Color.popups.border; border.width: 1 }
+              Rectangle { anchors.fill: parent; radius: Style.space(8); color: Commons.Color.menu.selectedBackground; border.color: Commons.Color.popups.border; border.width: 1 }
               onTextChanged: {
                 m.zoneSearchGeneration++
                 zoneDebounce.stop()
@@ -435,14 +436,14 @@ Item {
                 width: zoneList.width
                 height: Style.space(36)
                 radius: Style.cornerRadius
-                color: index === m.zoneIndex || zoneMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
+                color: index === m.zoneIndex || zoneMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
                 Row {
                   anchors.fill: parent
                   anchors.leftMargin: Style.space(10)
                   anchors.rightMargin: Style.space(10)
                   spacing: Style.space(10)
-                  Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.38; text: modelData.split("/").pop().replace(/_/g, " "); color: Color.foreground; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
-                  Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.56; text: modelData; color: Color.muted; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+                  Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.38; text: modelData.split("/").pop().replace(/_/g, " "); color: Commons.Color.foreground; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+                  Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width * 0.56; text: modelData; color: Commons.Color.muted; elide: Text.ElideRight; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
                 }
                 MouseArea {
                   id: zoneMouse
@@ -472,7 +473,7 @@ Item {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             text: m.today.getFullYear()
-            color: Qt.darker(Color.foreground, 1.5)
+            color: Qt.darker(Commons.Color.foreground, 1.5)
             font.family: Style.fontFamily
             font.pixelSize: Style.font.bodySmall
             font.letterSpacing: 1
@@ -482,7 +483,7 @@ Item {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             text: m.yearDonePercent + "%"
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.family: Style.fontFamily
             font.pixelSize: Style.font.bodySmall
           }
@@ -495,12 +496,12 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             height: Style.space(6)
             radius: Style.cornerRadius > 0 ? height / 2 : 0
-            color: Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.12)
+            color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.12)
             Rectangle {
               width: Math.round(parent.width * m.yearDone)
               height: parent.height
               radius: parent.radius
-              color: Style.selectedStateColor(Color.foreground, Color.accent)
+              color: Style.selectedStateColor(Commons.Color.foreground, Commons.Color.accent)
               Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
             }
           }
@@ -535,7 +536,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: m.weekdayLabel(modelData)
-                color: Qt.darker(Color.foreground, 1.5)
+                color: Qt.darker(Commons.Color.foreground, 1.5)
                 font.family: Style.fontFamily
                 font.pixelSize: Style.font.caption
                 font.letterSpacing: 1
@@ -553,7 +554,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: modelData.week
-                color: Qt.darker(Color.foreground, 1.9)
+                color: Qt.darker(Commons.Color.foreground, 1.9)
                 font.family: Style.fontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -566,13 +567,13 @@ Item {
                   radius: Style.cornerRadius
                   color: "transparent"
                   border.width: modelData.today ? Style.spacing.hairline : 0
-                  border.color: Style.normalBorderFor(Color.foreground, Color.accent)
+                  border.color: Style.normalBorderFor(Commons.Color.foreground, Commons.Color.accent)
                   Text {
                     anchors.centerIn: parent
                     text: modelData.day
                     color: modelData.inMonth
-                      ? (modelData.weekend ? Qt.darker(Color.foreground, 1.45) : Color.foreground)
-                      : Qt.darker(Color.foreground, 2.2)
+                      ? (modelData.weekend ? Qt.darker(Commons.Color.foreground, 1.45) : Commons.Color.foreground)
+                      : Qt.darker(Commons.Color.foreground, 2.2)
                     font.family: Style.fontFamily
                     font.pixelSize: Style.font.body
                     font.bold: modelData.today
@@ -588,7 +589,7 @@ Item {
           y: gridColumn.y + headerRow.height + gridColumn.spacing
           width: Style.spacing.hairline
           height: gridColumn.height - headerRow.height - gridColumn.spacing
-          color: Color.foreground
+          color: Commons.Color.foreground
           opacity: 0.1
         }
       }
@@ -609,7 +610,7 @@ Item {
             width: Style.space(130)
             horizontalAlignment: Text.AlignHCenter
             text: Qt.formatDate(m.viewDate, "MMMM yyyy").toUpperCase()
-            color: Qt.darker(Color.foreground, 1.4)
+            color: Qt.darker(Commons.Color.foreground, 1.4)
             font.family: Style.fontFamily
             font.pixelSize: Style.font.body
             font.letterSpacing: 1
@@ -620,8 +621,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: ""
             color: prevMonthMouse.containsMouse
-              ? Style.hoverStateColor(Color.foreground, Color.accent)
-              : Qt.darker(Color.foreground, 1.5)
+              ? Style.hoverStateColor(Commons.Color.foreground, Commons.Color.accent)
+              : Qt.darker(Commons.Color.foreground, 1.5)
             font.family: Style.fontFamily
             font.pixelSize: Style.font.title
             MouseArea {
@@ -638,8 +639,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: ""
             color: nextMonthMouse.containsMouse
-              ? Style.hoverStateColor(Color.foreground, Color.accent)
-              : Qt.darker(Color.foreground, 1.5)
+              ? Style.hoverStateColor(Commons.Color.foreground, Commons.Color.accent)
+              : Qt.darker(Commons.Color.foreground, 1.5)
             font.family: Style.fontFamily
             font.pixelSize: Style.font.title
             MouseArea {

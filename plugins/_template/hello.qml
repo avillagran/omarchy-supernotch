@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // TEMPLATE plugin for SuperNotch.
@@ -28,10 +29,10 @@ Item {
   Column {
     anchors.centerIn: parent
     spacing: Style.space(12)
-    Text { text: "󰐕"; color: Color.accent; font.pixelSize: Style.font.display; anchors.horizontalCenter: parent.horizontalCenter }
+    Text { text: "󰐕"; color: Commons.Color.accent; font.pixelSize: Style.font.display; anchors.horizontalCenter: parent.horizontalCenter }
     Text {
       text: root ? root.t(root.uiLang, "helloMsg") : "Hello"
-      color: Color.foreground; font.pixelSize: Style.font.subtitle; font.bold: true
+      color: Commons.Color.foreground; font.pixelSize: Style.font.subtitle; font.bold: true
       anchors.horizontalCenter: parent.horizontalCenter
     }
   }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // SuperNotch plugin: Tasks. Receives `root` (the Panel) for root.run()/root.t().
@@ -70,7 +71,7 @@ Item {
       id: taskInput
       width: parent.width; height: Style.space(34)
       placeholderText: root ? root.t(root.uiLang, "newTask") : "New task"
-      Rectangle { anchors.fill: parent; radius: Style.space(8); color: Color.menu.selectedBackground; border.color: Color.popups.border; border.width: 1 }
+      Rectangle { anchors.fill: parent; radius: Style.space(8); color: Commons.Color.menu.selectedBackground; border.color: Commons.Color.popups.border; border.width: 1 }
       onAccepted: m.addTask()
       Keys.onPressed: function(event) {
         // TextField owns Escape while focused; return it to the panel close action.
@@ -89,7 +90,7 @@ Item {
 
     Text {
       text: (root ? root.t(root.uiLang, "tasksLeft") : "%1 left").replace("%1", String(list.filter(function (x){ return !x.done }).length))
-      color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.bodySmall
+      color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.bodySmall
     }
 
     Flickable {
@@ -105,22 +106,22 @@ Item {
             Rectangle {
               width: Style.space(22); height: Style.space(22); radius: Style.space(11)
               anchors.verticalCenter: parent.verticalCenter
-              color: modelData.done ? Color.accent : (index === m.selectedIndex ? Color.menu.selectedBackground : "transparent")
-              border.color: Color.popups.border; border.width: 1
-              Text { anchors.centerIn: parent; text: modelData.done ? "󰄳" : ""; color: Color.background; font.family: Style.fontFamily; font.bold: true; font.pixelSize: Style.font.bodySmall }
+              color: modelData.done ? Commons.Color.accent : (index === m.selectedIndex ? Commons.Color.menu.selectedBackground : "transparent")
+              border.color: Commons.Color.popups.border; border.width: 1
+              Text { anchors.centerIn: parent; text: modelData.done ? "󰄳" : ""; color: Commons.Color.background; font.family: Style.fontFamily; font.bold: true; font.pixelSize: Style.font.bodySmall }
               MouseArea { anchors.fill: parent; onClicked: { m.selectedIndex = index; if (root) root.run([modelData.done ? "tasks-untoggle" : "tasks-toggle", String(index)], function(){ load() }) } }
             }
             Text {
               text: modelData.text
-              color: modelData.done ? Qt.darker(Color.foreground, 1.5) : Color.foreground
+              color: modelData.done ? Qt.darker(Commons.Color.foreground, 1.5) : Commons.Color.foreground
               font.pixelSize: Style.font.body; font.strikeout: modelData.done
               anchors.verticalCenter: parent.verticalCenter
               width: parent.width - Style.space(70); elide: Text.ElideRight
             }
-            Button { text: "󰅖"; iconText: "󰅖"; foreground: Qt.darker(Color.foreground, 1.5); width: Style.space(24); height: Style.space(24); onClicked: if (root) root.run(["tasks-del", String(index)], function(){ load() }) }
+            Button { text: "󰅖"; iconText: "󰅖"; foreground: Qt.darker(Commons.Color.foreground, 1.5); width: Style.space(24); height: Style.space(24); onClicked: if (root) root.run(["tasks-del", String(index)], function(){ load() }) }
           }
         }
-        Text { visible: m.list.length === 0; text: root ? root.t(root.uiLang, "tasksEmpty") : ""; color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.body }
+        Text { visible: m.list.length === 0; text: root ? root.t(root.uiLang, "tasksEmpty") : ""; color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.body }
       }
     }
   }

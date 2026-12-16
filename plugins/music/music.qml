@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell.Services.Mpris
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // SuperNotch plugin: Medios (MPRIS media control).
@@ -132,21 +133,21 @@ Item {
       Text { text: "󰝚"; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
       Text {
         text: media.idle ? root.t(root.uiLang, "noPlayer") : root.t(root.uiLang, "nowPlaying")
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.bodySmall; font.bold: true
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.bodySmall; font.bold: true
         anchors.verticalCenter: parent.verticalCenter
       }
       Rectangle {
         visible: media.hasPlayer && media.playerName !== ""
         height: Style.space(18); radius: Style.space(9)
         width: playerChip.implicitWidth + Style.space(14)
-        color: Color.menu.selectedBackground
-        border.color: Color.accent; border.width: 1
+        color: Commons.Color.menu.selectedBackground
+        border.color: Commons.Color.accent; border.width: 1
         anchors.verticalCenter: parent.verticalCenter
         Text {
           id: playerChip
           anchors.centerIn: parent
           text: media.playerName
-          color: Color.accent; font.pixelSize: Style.font.caption; font.bold: true
+          color: Commons.Color.accent; font.pixelSize: Style.font.caption; font.bold: true
         }
       }
     }
@@ -157,14 +158,14 @@ Item {
       width: parent.width; height: Style.space(120)
       Text {
         anchors.centerIn: parent; text: "󰝚"
-        color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.display * 1.5
+        color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.display * 1.5
         opacity: 0.4
       }
       Text {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         text: root.t(root.uiLang, "noPlayer")
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.body
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.body
       }
     }
 
@@ -172,9 +173,9 @@ Item {
     Rectangle {
       visible: !media.idle
       width: Style.space(88); height: Style.space(88); radius: Style.space(20)
-      color: Color.menu.selectedBackground
+      color: Commons.Color.menu.selectedBackground
       anchors.horizontalCenter: parent.horizontalCenter
-      border.color: Color.accent; border.width: 1
+      border.color: Commons.Color.accent; border.width: 1
       clip: true
       Image {
         anchors.fill: parent
@@ -185,7 +186,7 @@ Item {
       }
       Text {
         anchors.centerIn: parent; text: "󰎆"
-        color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.title
+        color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.title
         visible: media.art === ""
       }
     }
@@ -202,7 +203,7 @@ Item {
         Text {
           id: titleText
           text: media.title
-          color: Color.foreground; font.pixelSize: Style.font.subtitle; font.bold: true
+          color: Commons.Color.foreground; font.pixelSize: Style.font.subtitle; font.bold: true
           font.family: Style.fontFamily
 
           SequentialAnimation on x {
@@ -218,14 +219,14 @@ Item {
 
       Text {
         text: media.artist
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.bodySmall
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.bodySmall
         horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; width: parent.width
         visible: media.artist !== ""
       }
       Text {
         visible: media.album !== ""
         text: media.album
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption; font.italic: true
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption; font.italic: true
         horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; width: parent.width
       }
     }
@@ -236,18 +237,18 @@ Item {
       width: parent.width; spacing: Style.space(8)
       Text {
         text: media.fmt(media.trackPosition)
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption
         anchors.verticalCenter: parent.verticalCenter
       }
       Rectangle {
         id: progressTrack
         width: parent.width - Style.space(72); height: Style.space(6); radius: Style.space(3)
-        color: Color.menu.selectedBackground
+        color: Commons.Color.menu.selectedBackground
         anchors.verticalCenter: parent.verticalCenter
         Rectangle {
           width: parent.width * Math.min(1, (media.trackLength > 0 ? media.trackPosition / media.trackLength : 0))
           height: parent.height; radius: parent.height / 2
-          color: Color.accent
+          color: Commons.Color.accent
           Behavior on width { NumberAnimation { duration: 250 } }
         }
         MouseArea {
@@ -271,7 +272,7 @@ Item {
       }
       Text {
         text: media.fmt(media.trackLength)
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption
         anchors.verticalCenter: parent.verticalCenter
       }
     }
@@ -282,17 +283,17 @@ Item {
       width: parent.width; spacing: Style.space(8)
       Text {
         text: "󰕾"; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall
-        color: Qt.darker(Color.foreground, 1.5); anchors.verticalCenter: parent.verticalCenter
+        color: Qt.darker(Commons.Color.foreground, 1.5); anchors.verticalCenter: parent.verticalCenter
       }
       Rectangle {
         id: volTrack
         width: parent.width - Style.space(48); height: Style.space(6); radius: Style.space(3)
-        color: Color.menu.selectedBackground
+        color: Commons.Color.menu.selectedBackground
         anchors.verticalCenter: parent.verticalCenter
         Rectangle {
           width: parent.width * Math.min(1, Math.max(0, media.volume))
           height: parent.height; radius: parent.height / 2
-          color: Color.accent
+          color: Commons.Color.accent
           Behavior on width { NumberAnimation { duration: 200 } }
         }
         MouseArea {
@@ -312,7 +313,7 @@ Item {
       }
       Text {
         text: Math.round(media.volume * 100) + "%"
-        color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption
+        color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption
         anchors.verticalCenter: parent.verticalCenter
       }
     }
@@ -322,14 +323,14 @@ Item {
       spacing: Style.space(20); anchors.horizontalCenter: parent.horizontalCenter
       Rectangle {
         width: Style.space(44); height: Style.space(44); radius: Style.space(22)
-        color: Color.menu.selectedBackground
-        border.color: prevMa.containsMouse ? Color.accent : Color.popups.border
+        color: Commons.Color.menu.selectedBackground
+        border.color: prevMa.containsMouse ? Commons.Color.accent : Commons.Color.popups.border
         border.width: 1
         opacity: media.canGoPrevP ? 1 : 0.4
         scale: prevMa.pressed ? 0.8 : (prevMa.containsMouse ? 1.08 : 1.0)
         Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack; easing.overshoot: 2.6 } }
         Behavior on border.color { ColorAnimation { duration: 130 } }
-        Text { anchors.centerIn: parent; text: "󰒮"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+        Text { anchors.centerIn: parent; text: "󰒮"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
         MouseArea { id: prevMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
           onClicked: if (media.activePlayer) media.activePlayer.previous() }
       }
@@ -338,7 +339,7 @@ Item {
         Rectangle {
           anchors.centerIn: parent
           width: Style.space(54); height: Style.space(54); radius: Style.space(27)
-          color: Color.accent; opacity: 0.4
+          color: Commons.Color.accent; opacity: 0.4
           layer.enabled: true
           layer.effect: MultiEffect { blurEnabled: true; blurMax: 28; blur: 1.0 }
           scale: playBtn.scale
@@ -347,13 +348,13 @@ Item {
           id: playBtn
           anchors.centerIn: parent
           width: Style.space(50); height: Style.space(50); radius: Style.space(25)
-          color: Color.accent
+          color: Commons.Color.accent
           scale: playMa.pressed ? 0.82 : (playMa.containsMouse ? 1.08 : 1.0)
           Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 2.4 } }
           Text {
             anchors.centerIn: parent
             text: media.playing ? "󰏤" : "󰐊"
-            color: Color.background; font.family: Style.fontFamily; font.pixelSize: Style.font.subtitle; font.bold: true
+            color: Commons.Color.background; font.family: Style.fontFamily; font.pixelSize: Style.font.subtitle; font.bold: true
           }
         }
         MouseArea { id: playMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -361,14 +362,14 @@ Item {
       }
       Rectangle {
         width: Style.space(44); height: Style.space(44); radius: Style.space(22)
-        color: Color.menu.selectedBackground
-        border.color: nextMa.containsMouse ? Color.accent : Color.popups.border
+        color: Commons.Color.menu.selectedBackground
+        border.color: nextMa.containsMouse ? Commons.Color.accent : Commons.Color.popups.border
         border.width: 1
         opacity: media.canGoNextP ? 1 : 0.4
         scale: nextMa.pressed ? 0.8 : (nextMa.containsMouse ? 1.08 : 1.0)
         Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack; easing.overshoot: 2.6 } }
         Behavior on border.color { ColorAnimation { duration: 130 } }
-        Text { anchors.centerIn: parent; text: "󰒭"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+        Text { anchors.centerIn: parent; text: "󰒭"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
         MouseArea { id: nextMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
           onClicked: if (media.activePlayer) media.activePlayer.next() }
       }

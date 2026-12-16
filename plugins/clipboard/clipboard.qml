@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // SuperNotch plugin: Clipboard. Receives `root` (the Panel) for root.run()/root.t().
@@ -64,24 +65,24 @@ Item {
         width: Math.max(0, parent.width - recordingToggle.width - Style.space(12))
         text: root.t(root.uiLang, "clipboard")
         elide: Text.ElideRight
-        color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true
+        color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true
       }
       Rectangle {
         id: recordingToggle
         width: recordingLabel.implicitWidth + Style.space(16); height: Style.space(26)
         radius: Style.cornerRadius
-        color: recordingMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
-        border.color: m.recordingEnabled ? Color.accent : Color.popups.border; border.width: 1
+        color: recordingMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
+        border.color: m.recordingEnabled ? Commons.Color.accent : Commons.Color.popups.border; border.width: 1
         Text {
           id: recordingLabel; anchors.centerIn: parent
           text: m.recordingEnabled ? "󰐊 " + (root.uiLang === "es" ? "Registrando" : "Recording") : "󰏤 " + (root.uiLang === "es" ? "Pausado" : "Paused")
-          color: m.recordingEnabled ? Color.accent : Color.muted
+          color: m.recordingEnabled ? Commons.Color.accent : Commons.Color.muted
           font.family: Style.fontFamily; font.pixelSize: Style.font.caption
         }
         MouseArea { id: recordingMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: m.setRecordingEnabled(!m.recordingEnabled) }
       }
     }
-    Rectangle { width: parent.width; height: 1; color: Color.popups.border; opacity: 0.5 }
+    Rectangle { width: parent.width; height: 1; color: Commons.Color.popups.border; opacity: 0.5 }
     Flickable {
       width: parent.width; height: Math.min(360, col.height)
       contentHeight: col.height; clip: true
@@ -91,13 +92,13 @@ Item {
           model: list
           Rectangle {
             width: parent.width; radius: Style.space(8)
-            color: Color.menu.selectedBackground
+            color: Commons.Color.menu.selectedBackground
             height: Style.space(34)
             Text {
               anchors.centerIn: parent
               text: (modelData.sensitive ? "󰌾 " : "󰧮 ") +
                     (modelData.txt.length > 46 ? modelData.txt.slice(0, 44) + "…" : modelData.txt)
-              color: modelData.sensitive ? Qt.darker(Color.foreground, 1.5) : Color.foreground
+              color: modelData.sensitive ? Qt.darker(Commons.Color.foreground, 1.5) : Commons.Color.foreground
               font.family: Style.fontFamily
               font.pixelSize: Style.font.caption
               elide: Text.ElideRight; width: parent.width - Style.space(20)
@@ -115,12 +116,12 @@ Item {
           topPadding: Style.space(48)
           Text {
             text: "󰅇"; font.family: Style.fontFamily; font.pixelSize: Style.font.display * 1.4
-            color: Color.accent; opacity: 0.25
+            color: Commons.Color.accent; opacity: 0.25
             anchors.horizontalCenter: parent.horizontalCenter
           }
           Text {
             text: root.t(root.uiLang, "clipboardEmpty")
-            color: Qt.darker(Color.foreground, 1.5); font.pixelSize: Style.font.caption
+            color: Qt.darker(Commons.Color.foreground, 1.5); font.pixelSize: Style.font.caption
             anchors.horizontalCenter: parent.horizontalCenter
           }
         }

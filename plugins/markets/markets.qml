@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -79,10 +80,10 @@ Item {
       var high = Math.max.apply(Math, values)
       var span = Math.max(0.000001, high - low)
       var rising = values[values.length - 1] >= values[0]
-      var tone = rising ? Color.accent : Color.foreground
+      var tone = rising ? Commons.Color.accent : Commons.Color.foreground
       // A quiet grid plus translucent area gives the chart depth without
       // hard-coded colors, so it remains native to every Omarchy theme.
-      ctx.strokeStyle = Color.popups.border
+      ctx.strokeStyle = Commons.Color.popups.border
       ctx.lineWidth = 1
       ctx.globalAlpha = 0.55
       for (var g = 1; g < 4; ++g) {
@@ -650,14 +651,14 @@ Item {
         width: parent.width
         height: Style.space(38)
         spacing: Style.space(8)
-        Text { text: "󰄪"; color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.title; anchors.verticalCenter: parent.verticalCenter }
+        Text { text: "󰄪"; color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.title; anchors.verticalCenter: parent.verticalCenter }
         Column {
           anchors.verticalCenter: parent.verticalCenter
-          Text { text: mode === "pulse" ? "MARKET PULSE" : (mode === "detail" || mode === "action" ? selectedSymbol : (formKind === "symbol" ? "ADD TO WATCHLIST" : "PORTFOLIO")); color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
-          Text { text: mode === "pulse" ? "Your market at a glance" : (mode === "action" ? "Choose what to do next" : (mode === "detail" ? "Price, context and position" : (formKind === "symbol" ? "Find an asset" : "Record a purchase"))); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
+          Text { text: mode === "pulse" ? "MARKET PULSE" : (mode === "detail" || mode === "action" ? selectedSymbol : (formKind === "symbol" ? "ADD TO WATCHLIST" : "PORTFOLIO")); color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+          Text { text: mode === "pulse" ? "Your market at a glance" : (mode === "action" ? "Choose what to do next" : (mode === "detail" ? "Price, context and position" : (formKind === "symbol" ? "Find an asset" : "Record a purchase"))); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
         }
         Item { width: Math.max(0, parent.width - Style.space(260)); height: 1 }
-        Text { visible: loading || refreshing; text: loading ? "Loading…" : "Refreshing…"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
+        Text { visible: loading || refreshing; text: loading ? "Loading…" : "Refreshing…"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
       }
 
       Item {
@@ -680,7 +681,7 @@ Item {
             spacing: Style.space(8)
             ActionButton { label: "󰐕 Add symbol"; selected: m.listSelection === 0; onTriggered: m.openSymbolForm() }
             ActionButton { label: "󰑐 Refresh"; selected: m.listSelection === 1; onTriggered: m.refreshMarkets(true) }
-            Text { width: Math.max(0, parent.width - Style.space(280)); text: m.compact ? "↑/↓ · Enter · x" : "↑/↓ navigate  ·  Enter opens asset  ·  x removes"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter }
+            Text { width: Math.max(0, parent.width - Style.space(280)); text: m.compact ? "↑/↓ · Enter · x" : "↑/↓ navigate  ·  Enter opens asset  ·  x removes"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Rectangle {
@@ -688,11 +689,11 @@ Item {
             width: parent.width
             height: m.compact ? Style.space(116) : Style.space(138)
             radius: Style.cornerRadius * 1.5
-            color: Color.popups.background
-            border.color: Color.popups.border
+            color: Commons.Color.popups.background
+            border.color: Commons.Color.popups.border
             border.width: 1
             property var featured: m.assets.filter(function (asset) { return asset.favorite && !asset.error })[0] || m.assets[0]
-            Text { x: Style.space(12); y: Style.space(9); text: parent.featured ? parent.featured.symbol + "  ·  " + m.signed(parent.featured.dayChangePct, "%") : ""; color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+            Text { x: Style.space(12); y: Style.space(9); text: parent.featured ? parent.featured.symbol + "  ·  " + m.signed(parent.featured.dayChangePct, "%") : ""; color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
             Sparkline { anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: Style.space(10); anchors.topMargin: Style.space(28); height: parent.height - Style.space(38); values: parent.featured ? parent.featured.sparkline || [] : []; large: true }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { if (parent.featured) m.openDetail(parent.featured.symbol) } }
           }
@@ -706,21 +707,21 @@ Item {
               width: m.compact ? parent.width : (parent.width - Style.space(8)) / 2
               height: Style.space(78)
               radius: Style.cornerRadius * 1.5
-              color: Color.popups.background
-              border.color: Color.popups.border
+              color: Commons.Color.popups.background
+              border.color: Commons.Color.popups.border
               border.width: 1
               Column {
                 anchors.fill: parent; anchors.margins: Style.space(10); spacing: Style.space(4)
-                Text { text: "PORTFOLIO"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
-                Text { visible: !m.portfolioComplete; width: parent.width; text: "Portfolio totals incomplete · unavailable: " + m.unavailablePositions.join(", "); color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
+                Text { text: "PORTFOLIO"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+                Text { visible: !m.portfolioComplete; width: parent.width; text: "Portfolio totals incomplete · unavailable: " + m.unavailablePositions.join(", "); color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
                 Row {
                   visible: m.portfolioByCurrency.length > 0; spacing: Style.space(14)
                   Repeater {
                     model: m.portfolioByCurrency
                     Column {
                       required property var modelData
-                      Text { text: m.formatPrice(modelData.value, modelData.currency); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
-                      Text { text: modelData.gain === null ? "Cost basis incomplete" : "Gain " + m.signed(modelData.gain, "") + " " + modelData.currency; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+                      Text { text: m.formatPrice(modelData.value, modelData.currency); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
+                      Text { text: modelData.gain === null ? "Cost basis incomplete" : "Gain " + m.signed(modelData.gain, "") + " " + modelData.currency; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
                     }
                   }
                 }
@@ -730,9 +731,9 @@ Item {
 
           }
 
-          Text { visible: errorMessage !== ""; text: errorMessage + (assets.length ? " · showing cached data where available" : ""); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-          Text { visible: !loading && assets.length === 0; text: "Your watchlist is empty. Add a symbol to begin."; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
-          Text { text: "WATCHLIST  ·  " + assets.length; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+          Text { visible: errorMessage !== ""; text: errorMessage + (assets.length ? " · showing cached data where available" : ""); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { visible: !loading && assets.length === 0; text: "Your watchlist is empty. Add a symbol to begin."; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+          Text { text: "WATCHLIST  ·  " + assets.length; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
 
           Flickable {
             id: assetScroll
@@ -753,8 +754,8 @@ Item {
                   width: assetColumn.width
                   height: Style.space(68)
                   radius: Style.cornerRadius
-                  color: m.listSelection === index + 2 ? Color.menu.selectedBackground : Color.popups.background
-                  border.color: m.listSelection === index + 2 || modelData.stale ? Color.accent : Color.popups.border
+                  color: m.listSelection === index + 2 ? Commons.Color.menu.selectedBackground : Commons.Color.popups.background
+                  border.color: m.listSelection === index + 2 || modelData.stale ? Commons.Color.accent : Commons.Color.popups.border
                   border.width: m.listSelection === index + 2 ? 2 : 1
 
                   MouseArea { anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: m.openDetail(modelData.symbol) }
@@ -764,32 +765,32 @@ Item {
                     spacing: Style.space(12)
                     Column {
                       width: m.compact ? Style.space(66) : Style.space(92); anchors.verticalCenter: parent.verticalCenter
-                      Text { text: (modelData.favorite ? "󰓎" : "󰓏") + "  " + modelData.symbol; color: modelData.favorite ? Color.accent : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
-                      Text { text: modelData.stale ? "cached" : (modelData.error ? "unavailable" : modelData.currency); color: modelData.stale ? Color.accent : Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+                      Text { text: (modelData.favorite ? "󰓎" : "󰓏") + "  " + modelData.symbol; color: modelData.favorite ? Commons.Color.accent : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
+                      Text { text: modelData.stale ? "cached" : (modelData.error ? "unavailable" : modelData.currency); color: modelData.stale ? Commons.Color.accent : Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
                     }
                     // Every listed instrument gets a chart, including on narrow
                     // panels. The compact version is smaller, never omitted.
                     Sparkline { width: m.compact ? Style.space(72) : Style.space(128); height: Style.space(42); anchors.verticalCenter: parent.verticalCenter; values: modelData.sparkline || [] }
                     Column {
                       width: m.compact ? Style.space(88) : Style.space(112); anchors.verticalCenter: parent.verticalCenter
-                      Text { text: m.formatPrice(modelData.price, modelData.currency); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
-                      Text { text: modelData.error ? modelData.error : m.signed(modelData.dayChangePct, "% today"); color: modelData.dayChange >= 0 ? Color.accent : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight; width: parent.width }
+                      Text { text: m.formatPrice(modelData.price, modelData.currency); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
+                      Text { text: modelData.error ? modelData.error : m.signed(modelData.dayChangePct, "% today"); color: modelData.dayChange >= 0 ? Commons.Color.accent : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight; width: parent.width }
                     }
                     Column {
                       visible: modelData.quantity > 0 && !m.compact
                       width: Style.space(150); anchors.verticalCenter: parent.verticalCenter
-                      Text { text: "Position " + m.formatPrice(modelData.marketValue, modelData.currency); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-                      Text { text: modelData.gain === null ? "Cost basis incomplete" : "Gain " + m.signed(modelData.gain, "") + " " + modelData.currency + " (" + m.signed(modelData.gainPct, "%") + ")"; color: modelData.gain >= 0 ? Color.accent : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+                      Text { text: "Position " + m.formatPrice(modelData.marketValue, modelData.currency); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+                      Text { text: modelData.gain === null ? "Cost basis incomplete" : "Gain " + m.signed(modelData.gain, "") + " " + modelData.currency + " (" + m.signed(modelData.gainPct, "%") + ")"; color: modelData.gain >= 0 ? Commons.Color.accent : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
                     }
                     ActionButton { visible: !m.compact; label: "󰁝"; selected: false; onTriggered: { m.listSelection = index + 2; m.reorderSelected(-1) } }
                     ActionButton { visible: !m.compact; label: "󰁅"; selected: false; onTriggered: { m.listSelection = index + 2; m.reorderSelected(1) } }
-                    Text { text: "󰁔"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: "󰁔"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body; anchors.verticalCenter: parent.verticalCenter }
                   }
                 }
               }
             }
           }
-          Text { text: "Unofficial Yahoo Finance chart data · best-effort availability · cached fallback"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+          Text { text: "Unofficial Yahoo Finance chart data · best-effort availability · cached fallback"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
         }
 
         Column {
@@ -821,43 +822,43 @@ Item {
             ActionButton { label: "󰒓 Actions"; selected: m.detailSelection === 6; onTriggered: m.openActions() }
           }
 
-          Text { visible: m.chartError !== ""; text: m.chartError; color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
-          Text { visible: m.chartStale && m.chartError === ""; text: "Chart is cached; live provider unavailable."; color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+          Text { visible: m.chartError !== ""; text: m.chartError; color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+          Text { visible: m.chartStale && m.chartError === ""; text: "Chart is cached; live provider unavailable."; color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
           Sparkline { width: parent.width; height: m.compact ? Style.space(150) : Style.space(190); values: m.chartPoints; large: true }
           Text {
             width: parent.width
             text: m.provenanceText(m.chartMetadata)
-            color: m.chartMetadata && m.chartMetadata.stale ? Color.accent : Color.muted
+            color: m.chartMetadata && m.chartMetadata.stale ? Commons.Color.accent : Commons.Color.muted
             font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight
           }
 
           Row {
             width: parent.width; height: Style.space(48); spacing: Style.space(30)
             Column {
-              Text { text: "CURRENT"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+              Text { text: "CURRENT"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
               Text {
                 text: { var asset = m.selectedAsset(); return asset ? m.formatPrice(asset.price, asset.currency) : "—" }
-                color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title
+                color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title
               }
             }
             Column {
-              Text { text: "DAY VARIATION"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+              Text { text: "DAY VARIATION"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
               Text {
                 text: { var asset = m.selectedAsset(); return asset ? m.signed(asset.dayChangePct, "%") : "—" }
-                color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.title
+                color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.title
               }
             }
             Column {
-              Text { text: "PORTFOLIO GAIN / LOSS"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+              Text { text: "PORTFOLIO GAIN / LOSS"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
               Text {
                 text: { var asset = m.selectedAsset(); return asset && asset.gain !== null ? m.signed(asset.gain, "") + " " + asset.currency + " (" + m.signed(asset.gainPct, "%") + ")" : "Cost basis unavailable" }
-                color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title
+                color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title
               }
             }
           }
 
-          Text { text: "Purchase lots"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
-          Text { visible: m.selectedLots().length === 0; text: "No holdings recorded for this asset."; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { text: "Purchase lots"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
+          Text { visible: m.selectedLots().length === 0; text: "No holdings recorded for this asset."; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
           Flickable {
             id: lotScroll
             width: parent.width; height: Style.space(150); contentHeight: lotsColumn.implicitHeight; clip: true
@@ -869,12 +870,12 @@ Item {
                 Rectangle {
                   required property var modelData; required property int index
                   width: lotsColumn.width; height: Style.space(40); radius: Style.cornerRadius
-                  color: Color.popups.background; border.color: Color.popups.border; border.width: 1
+                  color: Commons.Color.popups.background; border.color: Commons.Color.popups.border; border.width: 1
                   Row {
                     anchors.fill: parent; anchors.margins: Style.space(6); spacing: Style.space(12)
-                    Text { width: Style.space(90); text: modelData.quantity + " units"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
-                    Text { width: Style.space(130); text: modelData.date || "Date not set"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
-                    Text { width: Style.space(140); text: modelData.price === null ? "Price not set" : "Cost " + modelData.price; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
+                    Text { width: Style.space(90); text: modelData.quantity + " units"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
+                    Text { width: Style.space(130); text: modelData.date || "Date not set"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
+                    Text { width: Style.space(140); text: modelData.price === null ? "Price not set" : "Cost " + modelData.price; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; anchors.verticalCenter: parent.verticalCenter }
                     ActionButton { label: "󰏫 Edit"; selected: m.detailSelection === 7 + index * 2; onTriggered: m.openLotForm(modelData) }
                     ActionButton { label: "󰆴 Remove"; selected: m.detailSelection === 8 + index * 2; onTriggered: m.requestRemoval("lot", modelData.id, "holding lot") }
                   }
@@ -895,8 +896,8 @@ Item {
           width: Math.min(parent.width - Style.space(24), Style.space(520))
           height: actionColumn.implicitHeight + Style.space(28)
           radius: Style.cornerRadius * 2
-          color: Color.popups.background
-          border.color: Color.popups.border
+          color: Commons.Color.popups.background
+          border.color: Commons.Color.popups.border
           border.width: 1
 
           Column {
@@ -904,9 +905,9 @@ Item {
             anchors.centerIn: parent
             width: parent.width - Style.space(28)
             spacing: Style.space(9)
-            Text { text: "ASSET ACTIONS"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
-            Text { text: m.selectedSymbol; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
-            Text { text: "Keep the overview calm; reveal changes only when you need them."; width: parent.width; wrapMode: Text.WordWrap; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+            Text { text: "ASSET ACTIONS"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+            Text { text: m.selectedSymbol; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
+            Text { text: "Keep the overview calm; reveal changes only when you need them."; width: parent.width; wrapMode: Text.WordWrap; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
             ActionRow { label: "󰁍  Back to asset"; detail: "Return without changing anything"; selected: m.actionSelection === 0; onTriggered: m.goBack() }
             ActionRow { label: m.isFavorite(m.selectedSymbol) ? "󰓎  Remove favorite" : "󰓏  Add favorite"; detail: "Pin this asset in Market Pulse"; selected: m.actionSelection === 1; onTriggered: m.toggleFavorite() }
             ActionRow { label: "󰐕  Record purchase"; detail: "Add quantity, date and optional cost"; selected: m.actionSelection === 2; onTriggered: m.openLotForm(null) }
@@ -924,8 +925,8 @@ Item {
           anchors.centerIn: parent
           width: Math.min(parent.width, Style.space(460))
           spacing: Style.space(10)
-          Text { text: formKind === "symbol" ? "Add to watchlist" : (formKind === "editLot" ? "Edit purchase lot" : "Record purchase lot"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
-          Text { visible: formKind !== "symbol"; text: selectedSymbol + " · quantity is required; date and purchase price are optional"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { text: formKind === "symbol" ? "Add to watchlist" : (formKind === "editLot" ? "Edit purchase lot" : "Record purchase lot"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
+          Text { visible: formKind !== "symbol"; text: selectedSymbol + " · quantity is required; date and purchase price are optional"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
 
           TextField {
             id: symbolField
@@ -954,16 +955,16 @@ Item {
               width: searchList.width
               height: Style.space(38)
               radius: Style.cornerRadius
-              color: index === m.searchSelection ? Color.menu.selectedBackground : "transparent"
-              border.color: index === m.searchSelection ? Color.accent : Color.popups.border
+              color: index === m.searchSelection ? Commons.Color.menu.selectedBackground : "transparent"
+              border.color: index === m.searchSelection ? Commons.Color.accent : Commons.Color.popups.border
               border.width: 1
               Row {
                 anchors.fill: parent
                 anchors.margins: Style.space(7)
                 spacing: Style.space(10)
-                Text { width: Style.space(86); text: modelData.symbol; color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; font.bold: true; elide: Text.ElideRight }
-                Text { width: Math.max(0, parent.width - Style.space(230)); text: modelData.name; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; elide: Text.ElideRight }
-                Text { width: Style.space(110); text: modelData.exchange + (modelData.type ? " · " + modelData.type : ""); color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight; horizontalAlignment: Text.AlignRight }
+                Text { width: Style.space(86); text: modelData.symbol; color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; font.bold: true; elide: Text.ElideRight }
+                Text { width: Math.max(0, parent.width - Style.space(230)); text: modelData.name; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall; elide: Text.ElideRight }
+                Text { width: Style.space(110); text: modelData.exchange + (modelData.type ? " · " + modelData.type : ""); color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight; horizontalAlignment: Text.AlignRight }
               }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.chooseSearchResult(index) }
             }
@@ -971,7 +972,7 @@ Item {
           Text {
             visible: formKind === "symbol" && (searching || searchError !== "")
             text: searching ? "Searching assets…" : searchError
-            color: searchError ? Color.foreground : Color.muted
+            color: searchError ? Commons.Color.foreground : Commons.Color.muted
             font.family: Style.fontFamily
             font.pixelSize: Style.font.bodySmall
           }
@@ -999,7 +1000,7 @@ Item {
             background: FieldBackground { selected: m.formSelection === 2 }
             Keys.onEscapePressed: function(event) { priceField.focus = false; event.accepted = true }
           }
-          Text { visible: errorMessage !== ""; text: errorMessage; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          Text { visible: errorMessage !== ""; text: errorMessage; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
           Row {
             spacing: Style.space(8)
             ActionButton { label: "Cancel"; selected: m.formSelection === (formKind === "symbol" ? 1 : 3); onTriggered: m.goBack() }
@@ -1018,17 +1019,17 @@ Item {
           width: Math.min(parent.width - Style.space(40), Style.space(420))
           height: confirmColumn.implicitHeight + Style.space(28)
           radius: Style.cornerRadius
-          color: Color.popups.background
-          border.color: Color.accent
+          color: Commons.Color.popups.background
+          border.color: Commons.Color.accent
           border.width: 1
           Column {
             id: confirmColumn
             anchors.centerIn: parent
             width: parent.width - Style.space(28)
             spacing: Style.space(12)
-            Text { text: "Confirm removal"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
-            Text { width: parent.width; wrapMode: Text.WordWrap; text: removalKind === "symbol" ? "Remove " + removalLabel + " and all of its purchase lots?" : "Remove this purchase lot?"; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
-            Text { text: "This destructive action cannot be undone."; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+            Text { text: "Confirm removal"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
+            Text { width: parent.width; wrapMode: Text.WordWrap; text: removalKind === "symbol" ? "Remove " + removalLabel + " and all of its purchase lots?" : "Remove this purchase lot?"; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+            Text { text: "This destructive action cannot be undone."; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
             Row {
               spacing: Style.space(8)
               ActionButton { label: "Cancel"; selected: m.confirmSelection === 0; onTriggered: m.goBack() }
@@ -1043,8 +1044,8 @@ Item {
   component FieldBackground: Rectangle {
     property bool selected: false
     radius: Style.cornerRadius
-    color: Color.menu.selectedBackground
-    border.color: selected ? Color.accent : Color.popups.border
+    color: Commons.Color.menu.selectedBackground
+    border.color: selected ? Commons.Color.accent : Commons.Color.popups.border
     border.width: 1
   }
 
@@ -1058,15 +1059,15 @@ Item {
     width: parent ? parent.width : Style.space(320)
     height: Style.space(54)
     radius: Style.cornerRadius
-    color: selected || rowMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
-    border.color: selected ? Color.accent : Color.popups.border
+    color: selected || rowMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
+    border.color: selected ? Commons.Color.accent : Commons.Color.popups.border
     border.width: selected ? 2 : 1
     Behavior on color { ColorAnimation { duration: m.motionDuration } }
     Column {
       anchors.left: parent.left; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
       anchors.leftMargin: Style.space(11); anchors.rightMargin: Style.space(11); spacing: Style.space(2)
-      Text { text: actionRow.label; color: actionRow.destructive && actionRow.selected ? Color.accent : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
-      Text { width: parent.width; text: actionRow.detail; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
+      Text { text: actionRow.label; color: actionRow.destructive && actionRow.selected ? Commons.Color.accent : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: true }
+      Text { width: parent.width; text: actionRow.detail; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
     }
     MouseArea { id: rowMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: actionRow.triggered() }
   }
@@ -1079,10 +1080,10 @@ Item {
     width: actionLabel.implicitWidth + Style.space(18)
     height: Style.space(30)
     radius: Style.cornerRadius
-    color: selected || actionMouse.containsMouse ? Color.menu.selectedBackground : Color.popups.background
-    border.color: selected ? Color.accent : Color.popups.border
+    color: selected || actionMouse.containsMouse ? Commons.Color.menu.selectedBackground : Commons.Color.popups.background
+    border.color: selected ? Commons.Color.accent : Commons.Color.popups.border
     border.width: 1
-    Text { id: actionLabel; anchors.centerIn: parent; text: actionButton.label; color: actionButton.selected ? Color.accent : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+    Text { id: actionLabel; anchors.centerIn: parent; text: actionButton.label; color: actionButton.selected ? Commons.Color.accent : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
     MouseArea { id: actionMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: actionButton.triggered() }
   }
 }

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -325,7 +326,7 @@ Item {
           width: Style.space(150)
           anchors.verticalCenter: parent.verticalCenter
           text: screen === "articles" ? tr("News", "Noticias") : screen === "reader" ? tr("Reader", "Lector") : tr("Sources", "Fuentes")
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: Style.fontFamily
           font.pixelSize: Style.font.title
           font.bold: true
@@ -337,9 +338,9 @@ Item {
           width: parent.width - Style.space(430)
           height: parent.height
           placeholderText: m.tr("Filter stories (f)", "Filtrar noticias (f)")
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: Style.fontFamily
-          background: Rectangle { radius: Style.cornerRadius; color: Color.menu.selectedBackground; border.color: filterField.activeFocus ? Color.accent : Color.popups.border }
+          background: Rectangle { radius: Style.cornerRadius; color: Commons.Color.menu.selectedBackground; border.color: filterField.activeFocus ? Commons.Color.accent : Commons.Color.popups.border }
           onTextChanged: { m.cursor = 0; m.clampCursor() }
           Keys.onEscapePressed: function (event) { filterField.focus = false; event.accepted = true }
         }
@@ -347,25 +348,25 @@ Item {
         Rectangle {
           visible: screen === "articles"
           width: Style.space(82); height: parent.height; radius: Style.cornerRadius
-          color: sourceHeaderMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
-          border.color: Color.popups.border
-          Text { anchors.centerIn: parent; text: m.tr("Sources", "Fuentes"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          color: sourceHeaderMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
+          border.color: Commons.Color.popups.border
+          Text { anchors.centerIn: parent; text: m.tr("Sources", "Fuentes"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
           MouseArea { id: sourceHeaderMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: m.showSources() }
         }
         Rectangle {
           visible: screen === "articles"
           width: Style.space(78); height: parent.height; radius: Style.cornerRadius
-          color: refreshMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
-          border.color: Color.popups.border
-          Text { anchors.centerIn: parent; text: m.refreshing ? "󰑐" : "󰑐  " + m.tr("Refresh", "Actualizar"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          color: refreshMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
+          border.color: Commons.Color.popups.border
+          Text { anchors.centerIn: parent; text: m.refreshing ? "󰑐" : "󰑐  " + m.tr("Refresh", "Actualizar"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
           MouseArea { id: refreshMouse; anchors.fill: parent; hoverEnabled: true; enabled: !m.refreshing; cursorShape: Qt.PointingHandCursor; onClicked: m.refreshAll() }
         }
         Rectangle {
           visible: screen !== "articles"
           width: Style.space(74); height: parent.height; radius: Style.cornerRadius
-          color: backMouse.containsMouse ? Color.menu.selectedBackground : "transparent"
-          border.color: Color.popups.border
-          Text { anchors.centerIn: parent; text: "󰁍  " + m.tr("Back", "Volver"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+          color: backMouse.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
+          border.color: Commons.Color.popups.border
+          Text { anchors.centerIn: parent; text: "󰁍  " + m.tr("Back", "Volver"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
           MouseArea { id: backMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: m.goBack() }
         }
       }
@@ -388,8 +389,8 @@ Item {
           Rectangle {
             id: allChip
             width: allLabel.implicitWidth + Style.space(18); height: parent.height; radius: height / 2
-            color: selectedSource === "all" ? Color.accent : Color.menu.selectedBackground
-            Text { id: allLabel; anchors.centerIn: parent; text: m.tr("All", "Todas"); color: selectedSource === "all" ? Color.background : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+            color: selectedSource === "all" ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+            Text { id: allLabel; anchors.centerIn: parent; text: m.tr("All", "Todas"); color: selectedSource === "all" ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { m.selectedSource = "all"; m.cursor = 0 } }
           }
           Repeater {
@@ -398,8 +399,8 @@ Item {
             Rectangle {
               required property var modelData
               width: chipLabel.implicitWidth + Style.space(18); height: sourceChips.height; radius: height / 2
-              color: m.selectedSource === modelData.id ? Color.accent : Color.menu.selectedBackground
-              Text { id: chipLabel; anchors.centerIn: parent; text: modelData.name; color: m.selectedSource === modelData.id ? Color.background : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+              color: m.selectedSource === modelData.id ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+              Text { id: chipLabel; anchors.centerIn: parent; text: modelData.name; color: m.selectedSource === modelData.id ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { m.selectedSource = modelData.id; m.cursor = 0 } }
             }
           }
@@ -430,19 +431,19 @@ Item {
             width: articleList.width
             height: Style.space(70)
             radius: Style.cornerRadius
-            color: index === m.cursor ? Color.menu.selectedBackground : (articleMouse.containsMouse ? Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.05) : "transparent")
-            border.color: index === m.cursor ? Color.accent : Color.popups.border
+            color: index === m.cursor ? Commons.Color.menu.selectedBackground : (articleMouse.containsMouse ? Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.05) : "transparent")
+            border.color: index === m.cursor ? Commons.Color.accent : Commons.Color.popups.border
             border.width: index === m.cursor ? 1 : 0
-            Rectangle { x: Style.space(8); anchors.verticalCenter: parent.verticalCenter; width: Style.space(6); height: Style.space(6); radius: width / 2; color: modelData.unread ? Color.accent : Color.muted }
+            Rectangle { x: Style.space(8); anchors.verticalCenter: parent.verticalCenter; width: Style.space(6); height: Style.space(6); radius: width / 2; color: modelData.unread ? Commons.Color.accent : Commons.Color.muted }
             Column {
               x: Style.space(24); y: Style.space(8); width: parent.width - Style.space(36); spacing: Style.space(3)
-              Text { width: parent.width; text: modelData.title; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: modelData.unread; elide: Text.ElideRight }
-              Text { width: parent.width; text: modelData.sourceName + "  ·  " + m.formatDate(modelData.date); color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
-              Text { width: parent.width; text: modelData.summary; visible: text.length > 0; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
+              Text { width: parent.width; text: modelData.title; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; font.bold: modelData.unread; elide: Text.ElideRight }
+              Text { width: parent.width; text: modelData.sourceName + "  ·  " + m.formatDate(modelData.date); color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
+              Text { width: parent.width; text: modelData.summary; visible: text.length > 0; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption; elide: Text.ElideRight }
             }
             MouseArea { id: articleMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: m.openArticle(index) }
           }
-          Text { anchors.centerIn: parent; visible: m.filteredArticles.length === 0; text: m.tr("No cached stories. Refresh to load feeds.", "No hay noticias en caché. Actualiza para cargar fuentes."); color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+          Text { anchors.centerIn: parent; visible: m.filteredArticles.length === 0; text: m.tr("No cached stories. Refresh to load feeds.", "No hay noticias en caché. Actualiza para cargar fuentes."); color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
         }
 
         Flickable {
@@ -483,15 +484,15 @@ Item {
                   required property int index
                   required property string modelData
                   width: actionText.implicitWidth + Style.space(20); height: Style.space(30); radius: Style.cornerRadius
-                  color: index === m.readerAction ? Color.accent : Color.menu.selectedBackground
-                  Text { id: actionText; anchors.centerIn: parent; text: modelData; color: index === m.readerAction ? Color.background : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+                  color: index === m.readerAction ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+                  Text { id: actionText; anchors.centerIn: parent; text: modelData; color: index === m.readerAction ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
                   MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { m.readerAction = index; m.activateCurrent() } }
                 }
               }
             }
-            Text { width: parent.width; text: currentArticle ? currentArticle.title : ""; wrapMode: Text.Wrap; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.display; font.bold: true }
-            Text { width: parent.width; text: currentArticle ? currentArticle.sourceName + "  ·  " + m.formatDate(currentArticle.date) : ""; color: Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
-            Text { width: parent.width; text: currentArticle ? (currentArticle.content || currentArticle.summary || m.tr("No article text is available. Open the original.", "No hay texto disponible. Abre el original.")) : ""; wrapMode: Text.Wrap; color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; lineHeight: 1.3 }
+            Text { width: parent.width; text: currentArticle ? currentArticle.title : ""; wrapMode: Text.Wrap; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.display; font.bold: true }
+            Text { width: parent.width; text: currentArticle ? currentArticle.sourceName + "  ·  " + m.formatDate(currentArticle.date) : ""; color: Commons.Color.accent; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+            Text { width: parent.width; text: currentArticle ? (currentArticle.content || currentArticle.summary || m.tr("No article text is available. Open the original.", "No hay texto disponible. Abre el original.")) : ""; wrapMode: Text.Wrap; color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body; lineHeight: 1.3 }
           }
         }
 
@@ -506,10 +507,10 @@ Item {
           spacing: Style.space(8)
           Row {
             spacing: Style.space(8)
-            Text { anchors.verticalCenter: parent.verticalCenter; text: m.tr("←/→ action · Enter apply · x delete", "←/→ acción · Enter aplicar · x eliminar"); color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
+            Text { anchors.verticalCenter: parent.verticalCenter; text: m.tr("←/→ action · Enter apply · x delete", "←/→ acción · Enter aplicar · x eliminar"); color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.caption }
             Rectangle {
-              width: Style.space(112); height: Style.space(28); radius: Style.cornerRadius; color: Color.accent
-              Text { anchors.centerIn: parent; text: "＋ " + m.tr("Add feed", "Agregar fuente"); color: Color.background; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
+              width: Style.space(112); height: Style.space(28); radius: Style.cornerRadius; color: Commons.Color.accent
+              Text { anchors.centerIn: parent; text: "＋ " + m.tr("Add feed", "Agregar fuente"); color: Commons.Color.background; font.family: Style.fontFamily; font.pixelSize: Style.font.bodySmall }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.showAdd() }
             }
           }
@@ -523,9 +524,9 @@ Item {
               required property int index
               required property var modelData
               width: sourceList.width; height: Style.space(48); radius: Style.cornerRadius
-              color: index === m.cursor ? Color.menu.selectedBackground : "transparent"
-              border.color: index === m.cursor ? Color.accent : Color.popups.border
-              Text { x: Style.space(12); anchors.verticalCenter: parent.verticalCenter; width: parent.width - Style.space(260); text: modelData.name + (modelData.builtin ? "  ·  " + m.tr("built-in", "incluida") : ""); color: modelData.enabled ? Color.foreground : Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body; elide: Text.ElideRight }
+              color: index === m.cursor ? Commons.Color.menu.selectedBackground : "transparent"
+              border.color: index === m.cursor ? Commons.Color.accent : Commons.Color.popups.border
+              Text { x: Style.space(12); anchors.verticalCenter: parent.verticalCenter; width: parent.width - Style.space(260); text: modelData.name + (modelData.builtin ? "  ·  " + m.tr("built-in", "incluida") : ""); color: modelData.enabled ? Commons.Color.foreground : Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body; elide: Text.ElideRight }
               Row {
                 anchors.right: parent.right; anchors.rightMargin: Style.space(8); anchors.verticalCenter: parent.verticalCenter; spacing: Style.space(4)
                 Repeater {
@@ -535,8 +536,8 @@ Item {
                     required property string modelData
                     width: Style.space(36); height: Style.space(30); radius: Style.cornerRadius
                     visible: index === 0 || !sourceDelegate.modelData.builtin
-                    color: sourceList.currentIndex === sourceDelegate.index && m.sourceAction === index ? Color.accent : Color.menu.selectedBackground
-                    Text { anchors.centerIn: parent; text: modelData; color: sourceList.currentIndex === sourceDelegate.index && m.sourceAction === index ? Color.background : Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+                    color: sourceList.currentIndex === sourceDelegate.index && m.sourceAction === index ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+                    Text { anchors.centerIn: parent; text: modelData; color: sourceList.currentIndex === sourceDelegate.index && m.sourceAction === index ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { m.cursor = sourceDelegate.index; m.sourceAction = index; m.activateSource(m.cursor, index) } }
                   }
                 }
@@ -556,33 +557,33 @@ Item {
           Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
           width: Math.min(parent.width, Style.space(560))
           spacing: Style.space(10)
-          Text { text: m.tr("Add RSS or Atom feed", "Agregar fuente RSS o Atom"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
+          Text { text: m.tr("Add RSS or Atom feed", "Agregar fuente RSS o Atom"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
           TextField {
             id: addUrlField
             width: parent.width; height: Style.space(38); placeholderText: "https://example.com/feed.xml"
-            color: Color.foreground; font.family: Style.fontFamily
-            background: Rectangle { radius: Style.cornerRadius; color: Color.menu.selectedBackground; border.color: m.cursor === 0 ? Color.accent : Color.popups.border }
+            color: Commons.Color.foreground; font.family: Style.fontFamily
+            background: Rectangle { radius: Style.cornerRadius; color: Commons.Color.menu.selectedBackground; border.color: m.cursor === 0 ? Commons.Color.accent : Commons.Color.popups.border }
             onAccepted: { focus = false; m.cursor = 1; addNameField.forceActiveFocus() }
             Keys.onEscapePressed: function (event) { addUrlField.focus = false; event.accepted = true }
           }
           TextField {
             id: addNameField
             width: parent.width; height: Style.space(38); placeholderText: m.tr("Name (optional)", "Nombre (opcional)")
-            color: Color.foreground; font.family: Style.fontFamily
-            background: Rectangle { radius: Style.cornerRadius; color: Color.menu.selectedBackground; border.color: m.cursor === 1 ? Color.accent : Color.popups.border }
+            color: Commons.Color.foreground; font.family: Style.fontFamily
+            background: Rectangle { radius: Style.cornerRadius; color: Commons.Color.menu.selectedBackground; border.color: m.cursor === 1 ? Commons.Color.accent : Commons.Color.popups.border }
             onAccepted: { focus = false; m.cursor = 2; m.addSource() }
             Keys.onEscapePressed: function (event) { addNameField.focus = false; event.accepted = true }
           }
           Row {
             spacing: Style.space(8)
             Rectangle {
-              width: Style.space(100); height: Style.space(32); radius: Style.cornerRadius; color: m.cursor === 2 ? Color.accent : Color.menu.selectedBackground
-              Text { anchors.centerIn: parent; text: m.tr("Add", "Agregar"); color: m.cursor === 2 ? Color.background : Color.foreground; font.family: Style.fontFamily }
+              width: Style.space(100); height: Style.space(32); radius: Style.cornerRadius; color: m.cursor === 2 ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+              Text { anchors.centerIn: parent; text: m.tr("Add", "Agregar"); color: m.cursor === 2 ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.addSource() }
             }
             Rectangle {
-              width: Style.space(100); height: Style.space(32); radius: Style.cornerRadius; color: m.cursor === 3 ? Color.accent : Color.menu.selectedBackground
-              Text { anchors.centerIn: parent; text: m.tr("Cancel", "Cancelar"); color: m.cursor === 3 ? Color.background : Color.foreground; font.family: Style.fontFamily }
+              width: Style.space(100); height: Style.space(32); radius: Style.cornerRadius; color: m.cursor === 3 ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+              Text { anchors.centerIn: parent; text: m.tr("Cancel", "Cancelar"); color: m.cursor === 3 ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily }
               MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.showSources() }
             }
           }
@@ -597,12 +598,12 @@ Item {
           Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
           Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
           width: Style.space(420); height: Style.space(150); radius: Style.cornerRadius
-          color: Color.background
-          border.color: Color.popups.border
+          color: Commons.Color.background
+          border.color: Commons.Color.popups.border
           Column {
             anchors.centerIn: parent; spacing: Style.space(14)
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: m.tr("Remove source?", "¿Eliminar fuente?"); color: Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: m.pendingDeleteName; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: m.tr("Remove source?", "¿Eliminar fuente?"); color: Commons.Color.foreground; font.family: Style.fontFamily; font.pixelSize: Style.font.title; font.bold: true }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: m.pendingDeleteName; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
             Row {
               anchors.horizontalCenter: parent.horizontalCenter; spacing: Style.space(10)
               Repeater {
@@ -611,8 +612,8 @@ Item {
                   required property int index
                   required property string modelData
                   width: Style.space(100); height: Style.space(32); radius: Style.cornerRadius
-                  color: m.confirmChoice === index ? Color.accent : Color.menu.selectedBackground
-                  Text { anchors.centerIn: parent; text: modelData; color: m.confirmChoice === index ? Color.background : Color.foreground; font.family: Style.fontFamily }
+                  color: m.confirmChoice === index ? Commons.Color.accent : Commons.Color.menu.selectedBackground
+                  Text { anchors.centerIn: parent; text: modelData; color: m.confirmChoice === index ? Commons.Color.background : Commons.Color.foreground; font.family: Style.fontFamily }
                   MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: m.confirmDelete(index === 1) }
                 }
               }
@@ -624,7 +625,7 @@ Item {
       Text {
         width: parent.width
         text: statusText || (screen === "articles" ? tr("j/k move · h/l source · Enter read · f filter · s sources · r refresh", "j/k mover · h/l fuente · Enter leer · f filtrar · s fuentes · r actualizar") : "")
-        color: Color.muted
+        color: Commons.Color.muted
         font.family: Style.fontFamily
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight

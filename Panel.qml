@@ -5,6 +5,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "KeyboardNavigation.js" as KeyboardNavigation
 
@@ -415,10 +416,10 @@ Panel {
     // decoration:rounding — square system ⇒ square card, rounded ⇒ rounded.
     Rectangle {
       id: cardSurface
-      readonly property color bg: Color.popups.background
+      readonly property color bg: Commons.Color.popups.background
       width: parent.width; height: parent.height
       radius: Style.cornerRadius
-      border.color: Color.popups.border; border.width: 1
+      border.color: Commons.Color.popups.border; border.width: 1
       clip: true
       gradient: Gradient {
         GradientStop { position: 0.0; color: Qt.rgba(Qt.lighter(cardSurface.bg, 1.3).r, Qt.lighter(cardSurface.bg, 1.3).g, Qt.lighter(cardSurface.bg, 1.3).b, 1.0 * root.bgOpacity) }
@@ -467,7 +468,7 @@ Panel {
         gradient: Gradient {
           orientation: Gradient.Horizontal
           GradientStop { position: 0.0; color: "transparent" }
-          GradientStop { position: 0.5; color: Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.18) }
+          GradientStop { position: 0.5; color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.18) }
           GradientStop { position: 1.0; color: "transparent" }
         }
       }
@@ -482,9 +483,9 @@ Panel {
         onPaint: {
           var ctx = getContext("2d")
           ctx.clearRect(0, 0, width, height)
-          var fr = Math.round(Color.foreground.r * 255)
-          var fg = Math.round(Color.foreground.g * 255)
-          var fb = Math.round(Color.foreground.b * 255)
+          var fr = Math.round(Commons.Color.foreground.r * 255)
+          var fg = Math.round(Commons.Color.foreground.g * 255)
+          var fb = Math.round(Commons.Color.foreground.b * 255)
           // Enough texture to prevent a flat surface; a dense 2600-pixel loop
           // was needlessly expensive whenever the card resized.
           for (var i = 0; i < 600; i++) {
@@ -514,8 +515,8 @@ Panel {
             width: tgt ? tgt.width + Style.space(4) : 0
             height: tgt ? tgt.height + Style.space(4) : 0
             radius: Style.cornerRadius + Style.space(2)
-            color: Color.menu.selectedBackground
-            border.color: Color.accent; border.width: 1
+            color: Commons.Color.menu.selectedBackground
+            border.color: Commons.Color.accent; border.width: 1
             Behavior on x { SpringAnimation { spring: 4.2; damping: 0.30; mass: 0.7 } }
             Behavior on width { SpringAnimation { spring: 4.2; damping: 0.30; mass: 0.7 } }
           }
@@ -553,7 +554,7 @@ Panel {
                 Rectangle {
                   anchors.fill: parent
                   radius: Style.cornerRadius + Style.space(2)
-                  color: Color.menu.selectedBackground
+                  color: Commons.Color.menu.selectedBackground
                   opacity: (root.current !== index && tabMa.containsMouse) ? 0.55 : 0
                   Behavior on opacity { NumberAnimation { duration: 140 } }
                 }
@@ -563,7 +564,7 @@ Panel {
                   spacing: Style.space(8)
                   Text {
                     text: modelData.panelIcon || modelData.icon || "◇"
-                    color: root.current === index ? Color.accent : Color.foreground
+                    color: root.current === index ? Commons.Color.accent : Commons.Color.foreground
                     opacity: root.current === index ? 1 : (tabMa.containsMouse ? 1 : 0.78)
                     font.family: Style.fontFamily
                     font.pixelSize: Style.font.body
@@ -576,7 +577,7 @@ Panel {
                   Text {
                     id: tabLabel
                     text: modelData.label[root.uiLang] || modelData.label.en || modelData.key
-                    color: Color.foreground
+                    color: Commons.Color.foreground
                     // ICON-ONLY tabs: text appears (animated) only on hover
                     opacity: tabMa.containsMouse ? 1 : 0
                     width: tabMa.containsMouse ? tabLabel.implicitWidth : 0
@@ -600,12 +601,12 @@ Panel {
             anchors.right: parent.right; anchors.rightMargin: Style.space(10)
             anchors.verticalCenter: parent.verticalCenter
             radius: Style.cornerRadius + Style.space(2)
-            color: closeMa.containsMouse ? Color.menu.selectedBackground : "transparent"
+            color: closeMa.containsMouse ? Commons.Color.menu.selectedBackground : "transparent"
             opacity: root.enterT
             scale: closeMa.pressed ? 0.82 : 1.0
             Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack; easing.overshoot: 2.5 } }
             Behavior on color { ColorAnimation { duration: 140 } }
-            Text { anchors.centerIn: parent; text: "󰅖"; color: Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
+            Text { anchors.centerIn: parent; text: "󰅖"; color: Commons.Color.muted; font.family: Style.fontFamily; font.pixelSize: Style.font.body }
             MouseArea { id: closeMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.close() }
           }
         }
@@ -617,7 +618,7 @@ Panel {
           gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0.0; color: "transparent" }
-            GradientStop { position: 0.5; color: Qt.rgba(Color.foreground.r, Color.foreground.g, Color.foreground.b, 0.08) }
+            GradientStop { position: 0.5; color: Qt.rgba(Commons.Color.foreground.r, Commons.Color.foreground.g, Commons.Color.foreground.b, 0.08) }
             GradientStop { position: 1.0; color: "transparent" }
           }
         }
@@ -635,7 +636,7 @@ Panel {
             anchors.margins: Style.space(4)
             radius: Style.cornerRadius
             color: "transparent"
-            border.color: Color.accent
+            border.color: Commons.Color.accent
             border.width: root.focusSection === "content" ? 1 : 0
             opacity: root.focusSection === "content" ? 0.6 : 0
             Behavior on opacity { NumberAnimation { duration: 150 } }
@@ -666,7 +667,7 @@ Panel {
             visible: root.plugins.length === 0
             anchors.centerIn: parent
             text: root.t(root.uiLang, "noPlugins")
-            color: Color.muted; font.pixelSize: Style.font.body
+            color: Commons.Color.muted; font.pixelSize: Style.font.body
           }
         }
       }

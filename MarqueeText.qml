@@ -1,11 +1,12 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Static when it fits; otherwise two copies form one continuous ticker belt.
 Item {
   id: root
   property string text: ""
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
   property string fontFamily: Style.fontFamily
   property int fontSize: Style.font.bodySmall
   property bool bold: false
